@@ -125,7 +125,6 @@ input[type=range]::-webkit-slider-thumb{width:var(--size);height:var(--size);mar
 .zb-window{position:absolute;left:6px;top:-14px;width:2355px;height:1765px;pointer-events:none}
 #tableWell{left:28.5px;top:692.8px;width:1705.6px;height:670px;pointer-events:none}
 footer>.zb-bar{left:19.37px;top:1544.11px;width:2329.43px;height:192.93px;pointer-events:none}
-#back{z-index:1}
 
 
 #stage footer .active::after{position:absolute;width:7px;height:7px;bottom:0}

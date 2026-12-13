@@ -1,15 +1,35 @@
-// Spotify-style example · scene for the aqua engine (not part of the package).
+// Registered media library for the Aqua engine.
 // glsl: the winner's picture-fitted light (scene.glsl.js). registration: the small differences between
 // each control's box and the glass the winner fitted to it, [dx, dy, dw, dh, radius] in design units.
 import glsl from './scene.glsl.js'
-export const wallpaper = new URL('background.jpeg', import.meta.url).href
-export const scene = {
+export async function libraryScene(wallpaper) {
+  const [optics,player] = await Promise.all(['optics','player'].map(async key => {
+    const res=await fetch(new URL(key+'.glsl',import.meta.url))
+    if (!res.ok) throw Error('Missing library shader '+key)
+    return res.text()
+  }))
+  return {...geometry, wallpaper, fragment:optics.replace('/*PLAYER*/',player),
+    isWallpaper: el => el instanceof HTMLImageElement && el.src === wallpaper,
+    uniforms(root, u) {
+      const stage=root.querySelector('.zb-artboard')
+      const row=root.querySelector('.zb-track.current')
+      const scale=stage.getBoundingClientRect().width/2368
+      return {
+        scale:1/u.px,
+        shown:!stage.matches('.minimized,.closed'),
+        album:!root.querySelector('.zb-album').hidden,
+        expanded:!root.querySelector('.zb-playlist-region').classList.contains('collapsed'),
+        navTop:154+(root.querySelector('nav button.active')?.offsetTop??-900),
+        rowTop:row ? 934+row.getBoundingClientRect().top/scale-root.querySelector('.zb-tracks').getBoundingClientRect().top/scale : -700
+      }
+    }
+  }
+}
+const geometry = {
   glsl,
-  wallpaper,
-  isWallpaper: el => el instanceof HTMLImageElement && el.src === wallpaper,
-  // The boxes (design units, before registration) this scene was fitted at, and the DPR. Hidden elements
+  // The boxes (design units, before registration) this scene was fitted at, at the measured scale. Hidden elements
   // are skipped; any other difference switches the scene off.
-  fit: {dpr: 2, tolerance: .5, boxes: {
+  fit: {tolerance: .5, boxes: {
     '.zb-window': [6, -14, 2355, 1765],
     '#sidebar': [25, 154, 495, 1368],
     '#main': [553, 154, 1789, 1368],

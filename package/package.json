@@ -5,6 +5,6 @@
   "license": "MIT",
   "description": "Glass surfaces, controls and optional rendering engines for Dusk, Meadow and Aqua",
   "style": "zestier-breeze.css",
-  "files": ["zestier-breeze.css", "styles", "engines", "icons", "fonts"],
+  "files": ["zestier-breeze.css", "styles", "presets", "engines", "icons", "fonts"],
   "sideEffects": ["*.css","**/*.css","engines/**/*"]
 }

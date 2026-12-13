@@ -22,7 +22,7 @@ Colours written as three numbers are display RGB 0..1, exactly as in the winner'
 | `--zb-meadow-ink` | `.005 .125 .29` | `common.glsl:55` `ink()` colour (engine and scene) |
 | `--zb-meadow-grain` | `1` | `main.js:223` live accents grain `(1.03*grainAt(p)+.89*vapor(p))/255` |
 | `--zb-meadow-backdrop` | `#073965` | `ui.css:4` body background (fill when there is no background picture) |
-| `--zb-meadow-panel-radius` | `calc(var(--zb-radius) * 15 / 11)` = 30px | registered pane radii (frame/nav/account ≈ 30, `scene/registration.js`) |
+| `--zb-meadow-panel-radius` | `calc(var(--zb-radius) * 15 / 11)` = 30px | registered pane radii (frame/nav/account ≈ 30, `package/presets/meadow/registration.js`) |
 | `--zb-meadow-card-radius` | `var(--zb-radius)` = 22px | composer/feed/side/lower ≈ 22 |
 | `--zb-meadow-well-radius` | `calc(var(--zb-radius) * 7 / 11)` = 14px | inset square 13.57 → 14 |
 
@@ -51,15 +51,15 @@ which the winner used for every background other than its own wallpaper. `frost`
 | `.zb-bubble` | – | – | .9 (opacity) | .83 .92 .99 | – | – | 0 | – | `accents.glsl:157` |
 | `.zb-sparkle` | – | – | .9 | 1 .991 .94 | – | – | 0 | – | `accents.glsl:734` ivory |
 
-Rim widths (5.5 panels, 5 cards) are the mean inset of the winner's fitted inner bevel bounds (`scene/registration.js` PANES inner − outer).
+Rim widths (5.5 panels, 5 cards) are the mean inset of the winner's fitted inner bevel bounds.
 Bevel rows are the winner's fitted rim profiles, `materials.json` `Bevel` rows 0-6 (frame, nav, account, composer, feed, side, lower), copied unchanged
 to `package/engines/meadow/materials.json`.
 
-## Scene (examples/twitter/scene, not tokens)
+## Scene (package/presets/meadow)
 
 | Record | Value | Source |
 |---|---|---|
 | fitted frost (kernel amount, σ = 3 × amount) | panel .83, card 1, control .8 (× `--zb-blur`/10px) | `main.js:229-232` |
 | selected lens centre at Home | 146.14351 | `ui.js:7` |
 | avatar centres | 323.94, 457.52, 627.38 | `feed.js:5-7` |
-| registration boxes and fitted bounds | see `scene/registration.js` | `glass.glsl`, `panels.glsl`, `controls.glsl`, `small.glsl`, `pills.glsl`, `materials.json` |
+| registration boxes and fitted bounds | see `package/presets/meadow/registration.js` | `glass.glsl`, `panels.glsl`, `controls.glsl`, `small.glsl`, `pills.glsl`, `materials.json` |

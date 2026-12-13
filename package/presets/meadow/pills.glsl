@@ -63,7 +63,7 @@ vec3 ppHome(vec2 world,vec3 bg){
     // Move the optical profile with the selected item. Refraction still
     // samples the panel beneath the lens in artboard coordinates.
     vec2 p=world-vec2(0.,uSelectedY-146.14351);
-    vec4 bounds=uHomeLens;
+    const vec4 bounds=vec4(55.232667, 121.902855, 338.175005, 170.384166);
     vec2 delta=p-0.5*(bounds.xy+bounds.zw);
     float rad=0.5*(bounds.w-bounds.y);
     float h=0.5*(bounds.z-bounds.x)-rad;
@@ -130,7 +130,7 @@ vec3 ppPostLip(vec3 c,vec2 p,bool L,float diag,float nx,float ny,float d,
     return clamp(c/255.,0.,1.);
 }
 vec3 ppPost(vec2 p,vec3 bg){
-    vec4 bounds=uPostLens;
+    const vec4 bounds=vec4(55.351717, 739.827836, 328.580937, 800.921225);
     vec2 delta=p-0.5*(bounds.xy+bounds.zw);
     float rad=0.5*(bounds.w-bounds.y);
     float h=0.5*(bounds.z-bounds.x)-rad;

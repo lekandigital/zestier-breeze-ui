@@ -1,6 +1,8 @@
+import {presetReady, engineEnabled} from '../../package/presets/index.js'
 // Music player example · app logic. The glass is drawn by the dusk engine from the page's
 // zb- elements; this file only keeps playback state and writes it to attributes.
-(async function start(){
+import {playerScene} from '../../package/presets/dusk/scene.js'
+;(async function start(){
   const $=id=>document.getElementById(id);
   const app=document.querySelector('.player'),artboard=app.querySelector('.artboard');
   const menu=$('background-menu'),seek=$('seek'),picker=$('file'),pane=$('lyrics-pane');
@@ -24,7 +26,8 @@
   // ?scene=0 shows the page from the package alone: no wallpaper reconstruction, no fitted CSS.
   const scene=new URLSearchParams(location.search).get('scene')!=='0';
   if(!scene)document.getElementById('scene-fit').disabled=true;
-  const glass=ZestierBreeze.engines.dusk.mount(app,{background:images.background,scene:scene?{glsl:DUSK_SCENE.glsl,background:images.background}:null});
+  const glass=window.zb=ZestierBreeze.engines.dusk.mount(app,{engine:engineEnabled(),background:images.background,scene:scene?await playerScene(images.background):null});
+  window.zbWallpaper=images.background;
   const tracks=window.TRACKS;
   const state={index:11,time:54,duration:166,playing:false,lyrics:true,repeat:false,shuffle:true,initial:true};
   const past=[],future=[];
@@ -258,8 +261,8 @@
   }
   render();
   await glass.ready;
-  if(glass.status!=='active')console.error('Glass engine fell back to CSS: '+glass.reason);
-  document.documentElement.dataset.ready='true';
+  if(engineEnabled()&&glass.status!=='active')console.warn('Glass engine fell back to CSS: '+glass.reason);
+  presetReady();
   requestAnimationFrame(frame);
 })().catch(e=>{
   console.error(e);

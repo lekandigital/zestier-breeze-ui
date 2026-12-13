@@ -64,7 +64,7 @@ float uncoveredRail(vec2 p) {
     vec3 dy=abs(p.y-uAvatars);
     float nearest=min(dy.x,min(dy.y,dy.z));
     float d=length(vec2(p.x-451.71,nearest));
-    return 1.-cover(p.y-uFeedInner.y)*ramp(32.2,30.3,d);
+    return 1.-cover(p.y-996.58)*ramp(32.2,30.3,d);
 }
 
 vec3 polishedPane(vec2 p,vec3 c) {

@@ -1,3 +1,4 @@
+import {presetReady, engineEnabled} from '../../package/presets/index.js'
 // Twitter-style example: app wiring. The glass comes from the meadow engine; the page's own
 // background (wallpaper, its grading and the records fitted to it) is the optional scene layer.
 // ?scene=off runs the engine's general material on the plain wallpaper; ?engine=off shows the
@@ -25,31 +26,27 @@ function fail(error) {
   console.error(window.failure);
 }
 async function start() {
-  if (params.get('engine') === 'off') {
-    await initUI({background: {choose() {}, checker() {}, toggle() {}, original() {}}});
-    window.ready = {engine: 'css', frames: 0};
-    return;
-  }
   let scene = null, wall;
   if (params.get('scene') !== 'off') {
-    scene = await (await import('./scene/index.js')).loadScene(root, {pass});
+    scene = await (await import('../../package/presets/meadow/index.js')).loadScene(root, {pass, url:new URL('scene/aero-bg.png',import.meta.url)});
     wall = scene.wallpaper;
   } else {
     wall = new Image();
     wall.src = new URL('scene/aero-bg.png', import.meta.url).href;
     await wall.decode();
   }
+  window.zbWallpaper = wall;
   // Build the interface first: the scene registers its records to the interface's controls.
   let zb = null;
   const background = installBackgrounds(source => zb?.setBackground(source || wall), fail);
   if (!pass) await initUI({background});
   else art.hidden = true;
-  zb = window.zb = mount(root, {background: wall, scene});
+  zb = window.zb = mount(root, {engine:engineEnabled(), background: wall, scene});
   await zb.ready;
-  if (zb.status !== 'active') console.warn('meadow engine: ' + zb.reason);
+  if (engineEnabled() && zb.status !== 'active') console.warn('meadow engine: ' + zb.reason);
   await document.fonts.ready;
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   window.ready = {gpu: zb.gpu, engine: zb.status, scene: zb.scene, dpr: devicePixelRatio, pass: pass || 'complete',
     get frames() { return zb.frames; }};
 }
-start().catch(fail);
+start().then(presetReady).catch(fail);

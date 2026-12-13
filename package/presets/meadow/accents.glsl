@@ -229,18 +229,18 @@ vec3 edgeGlint(vec2 p,vec3 c,int row,float coordinate,vec2 extent,float radius){
     return mix(c,lights(c,p,row),ramp(radius*.43,radius,end));
 }
 vec3 cardGlints(vec2 p,vec3 c){
-    vec4 card=uTile;
-    vec4 square=uSquare;
-    float d=rr(p,card,uTileR);
+    const vec4 card=vec4(1131.08,177.68,1442.53,308.84);
+    const vec4 square=vec4(1141.33,190.63,1245.83,297.66);
+    float d=rr(p,card,21.28);
     if(d>=9.)return c;
     vec3 a=lights(c,p,T_CardLight);
-    a=edgeGlint(p,a,T_SideLight,p.y,card.yw,uTileR);
-    a=edgeGlint(p,a,T_BaseLight,p.x,card.xz,uTileR);
+    a=edgeGlint(p,a,T_SideLight,p.y,card.yw,21.28);
+    a=edgeGlint(p,a,T_BaseLight,p.x,card.xz,21.28);
     c=mix(c,a,ramp(9.,1.,d));
-    float e=rr(p,square,uSquareR);
+    float e=rr(p,square,13.57);
     if(e>=2.)return c;
-    a=edgeGlint(p,c,T_InsetSideLight,p.y,square.yw,uSquareR);
-    a=edgeGlint(p,a,T_InsetBaseLight,p.x,square.xz,uSquareR);
+    a=edgeGlint(p,c,T_InsetSideLight,p.y,square.yw,13.57);
+    a=edgeGlint(p,a,T_InsetBaseLight,p.x,square.xz,13.57);
     return mix(c,a,ramp(2.,.2,e));
 }
 // Three pin lights have directional diffraction streaks. Separate the
@@ -425,10 +425,10 @@ vec3 jewelRim(vec2 p,vec3 c,vec4 lens,int row,int index){
     return sphereRim(c,u,int(param(T_Bubbles).z)+index);
 }
 vec3 jewelReflections(vec2 p,vec3 c){
-    if(p.x>1399. && p.y<93.)return jewelRim(p,c,uGear,T_Gear,0);
-    if(p.x>1399. && p.y>772.)return jewelRim(p,c,uDown,T_Down,1);
-    if(p.x<124. && p.y>898.)return jewelRim(p,c,uProfile,T_Profile,2);
-    if(p.x<330. && p.y<276.)return jewelRim(p,c,uDot,T_Dot,3);
+    if(p.x>1399. && p.y<93.)return jewelRim(p,c,vec4(1435.39,63.17,22.72,21.64),T_Gear,0);
+    if(p.x>1399. && p.y>772.)return jewelRim(p,c,vec4(1421.12,793.35,18.13,17.63),T_Down,1);
+    if(p.x<124. && p.y>898.)return jewelRim(p,c,vec4(87.02,936.34,30.65,30.63),T_Profile,2);
+    if(p.x<330. && p.y<276.)return jewelRim(p,c,vec4(309.52,257.61,13.83,13.48),T_Dot,3);
     return c;
 }
 #endif

@@ -1,5 +1,4 @@
 /* Optical adjustments specific to the reference artwork and typography. */
-@font-face{font-family:'Aero Title';font-weight:700;src:url(../scene/aero-title.woff2) format('woff2')}
 #albumView h1{
   left:522px;top:204px;
   font:700 125px/125px "Aero Title",Inter,sans-serif;

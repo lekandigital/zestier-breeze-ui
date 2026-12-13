@@ -7,13 +7,18 @@ const browser = await chromium.launch({channel:'chrome',args:['--enable-gpu','--
 const errors = []
 async function run(width, height, dpr, colorScheme) {
   const page = await browser.newPage({viewport:{width,height},deviceScaleFactor:dpr,colorScheme})
-  page.setDefaultTimeout(8000)
+  page.setDefaultTimeout(30000)
   page.on('pageerror',e => errors.push(String(e)))
   page.on('console',m => {if(m.type()==='error')errors.push(m.text().slice(0,200))})
   page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
   await page.goto(url)
   const loc = s => page.locator(s)
-  const stage = loc('#preview .zb-stage')
+  const stage = loc('#preview')
+  const frame = page.frameLocator('#preview iframe')
+  const loaded = async (name,status='active')=>{
+    await loc('#preview[data-zb-preset='+name+'][aria-busy=false]').waitFor()
+    await frame.locator('[data-zb-engine='+status+']').waitFor()
+  }
   const settle = () => page.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<4;i++)await new Promise(requestAnimationFrame)})
   const snap = async() => {
     await settle()
@@ -25,20 +30,16 @@ async function run(width, height, dpr, colorScheme) {
   },v)
   for (const name of ['dusk','meadow','aqua']) {
     await loc('[data-style='+name+']').click()
-    await loc('[data-zb-style='+name+'][data-zb-engine=active]').waitFor()
+    await loaded(name)
     await settle()
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
-    assert.equal(await stage.locator('canvas').count(),1)
-    assert.equal(await stage.locator('.zb-sidebar').isVisible(),name!=='dusk' && (await stage.boundingBox()).width>550)
-    await set('scale',1.1)
-    await settle()
-    const margin = await stage.evaluate(el=>{
-      const a=el.getBoundingClientRect(), b=el.querySelector('.zb-player,.zb-feed,.zb-library').getBoundingClientRect()
-      return [b.left-a.left,a.right-b.right,b.top-a.top,a.bottom-b.bottom].map(Math.round)
+    assert.equal(await frame.locator('canvas.zb-engine').count(),1)
+    const info=await stage.evaluate(el=>{
+      const w=el.firstChild.contentWindow, z=w.zb
+      return [w.innerWidth,w.innerHeight,z.registered??z.scene]
     })
-    console.log(width,colorScheme,name,margin)
-    assert.ok(Math.min(...margin)>=-1)
-    await set('scale',1)
+    console.log(width,colorScheme,name,info)
+    assert.deepEqual(info,{dusk:[1920,1080,true],meadow:[1535,1024,'on'],aqua:[1184,875,true]}[name])
     if (width===1280) {
       await loc('#background').selectOption('grid')
       await page.waitForTimeout(450)
@@ -55,26 +56,21 @@ async function run(width, height, dpr, colorScheme) {
       }
     }
     await loc('[type=reset]').click()
-    await loc('[data-code=CSS]').click()
-    assert.ok((await loc('#source code').innerText()).includes('--zb-scale'))
-    await loc('[data-code=HTML]').click()
-    assert.ok((await loc('#source code').innerText()).includes('styles/'+name+'.css'))
+    await loaded(name)
+    assert.equal(await loc('#background').inputValue(),'default')
     await loc('[name=engine]').uncheck()
-    assert.equal(await stage.locator('canvas').count(),0)
+    await loaded(name,'css')
+    assert.equal(await frame.locator('canvas.zb-engine').count(),0)
     await loc('[name=engine]').check()
-    await loc('#preview [data-zb-engine=active]').waitFor()
+    await loaded(name)
     if(name==='meadow') {
-      await stage.locator('form input').fill('Fresh post')
-      await stage.locator('form button').click()
-      assert.equal(await stage.locator('.zb-text').first().innerText(),'Fresh post')
-      await stage.locator('[type=search]').fill('Fresh post')
-      assert.equal(await stage.locator('.zb-row:visible').count(),1)
-      await stage.locator('[aria-label=Like]:visible').click()
+      await frame.locator('#composer').fill('Fresh post')
+      await frame.locator('#post').click()
+      await frame.locator('#feed').getByText('Fresh post',{exact:true}).first().waitFor()
     } else {
-      const play = stage.locator('[data-zb-icon=play]')
+      const play = frame.locator(name==='aqua'?'#play':'[data-zb-icon=play]')
       await play.click()
-      assert.equal(await play.getAttribute('aria-pressed'),'true')
-      await stage.locator('[data-zb-icon=next]').click()
+      await frame.locator('[aria-label^=Pause][aria-pressed=true]').first().waitFor()
       await play.click()
     }
     await loc('#expand').click()

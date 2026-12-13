@@ -1,3 +1,6 @@
+const vec4 outerBounds=vec4(383.02,24.94,1485.21,1001.62);
+const vec4 navBounds=vec4(27.89,27.13,361.76,832.36);
+const vec4 accountBounds=vec4(31.29,886.43,361.66,988.54);
 vec3 navWall(vec2 p,vec3 a,vec3 c,vec3 core,vec2 n,float d,float e,float bend,float sideWall){
  float x=p.x,y=p.y;
  float top=max(0.,-n.y),bot=max(0.,n.y),right=max(0.,n.x),l=max(0.,-n.x);
@@ -283,8 +286,8 @@ vec3 leftFrame(vec2 p,vec4 b,vec3 c,vec2 n,float d,vec3 t,float bend,bool nav,bo
    #ifdef FLAT
    return a;
    #endif
-   vec4 inner=nav?uNavInner:uAccountInner;
-   float e=rr(p,inner,roundCorner(p,inner,nav?uNavInnerR:uAccountInnerR));
+   vec4 inner=nav?vec4(33.94,33.48,356.12,826.43):vec4(37.44,891.34,355.49,982.66);
+   float e=rr(p,inner,roundCorner(p,inner,nav?vec4(31.36,26.46,25.12,24.8):vec4(23.4,21.08,23.7,23.44)));
 
 #ifdef LIVE
    if(d < -54.)return a;
@@ -324,7 +327,7 @@ vec3 mainFrame(vec2 p,vec4 b,vec3 c,vec2 n,float d,vec3 t,float bend){
    #ifdef FLAT
    return a;
    #endif
-   float e=rr(p,uFrameInner,roundCorner(p,b,uFrameInnerR));
+   float e=rr(p,vec4(388.2,30.42,1480.67,996.1),roundCorner(p,b,vec4(28.05,26.27,26.5,23.94)));
 #ifdef LIVE
    if(d < -54.)return a;
 #endif
@@ -347,10 +350,10 @@ vec3 mainFrame(vec2 p,vec4 b,vec3 c,vec2 n,float d,vec3 t,float bend){
 vec3 frame(vec2 p){
  float x=p.x,y=p.y;
  vec3 c=scene(p);
- vec4 b=x>uSplit.x?outerBounds:(y<uSplit.y?navBounds:accountBounds);
- bool nav=x<=uSplit.x&&y<uSplit.y;
- bool account=x<=uSplit.x&&!nav;
- float rad=roundCorner(p,b,x>uSplit.x?uFrameR:nav?uNavR:uAccountR);
+ vec4 b=x>372.?outerBounds:(y<860.?navBounds:accountBounds);
+ bool nav=x<=372.&&y<860.;
+ bool account=x<=372.&&!nav;
+ float rad=roundCorner(p,b,x>372.?vec4(32.53,30.88,32.,32.2):nav?vec4(37.35,29.29,28.9,28.36):vec4(26.94,25.6,27.78,28.19));
  float d=rr(p,b,rad);
  if(d>22.)return c;
  vec2 n=normalAt(p,b,rad);

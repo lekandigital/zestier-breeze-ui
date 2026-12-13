@@ -52,17 +52,7 @@ vec2 normalAt(vec2 p,vec4 rect,float r){
  return d/max(length(d),.0001);
 }
 vec3 shine(vec3 color,float a){return mix(color,vec3(1.),clamp(a,0.,1.));}
-uniform vec3 uInk;
-// Glass geometry from the zb- elements (artboard px) plus the scene's registration offsets.
-uniform vec4 outerBounds,navBounds,accountBounds;
-uniform vec4 uNavInner,uAccountInner,uFrameInner,uNavInnerR,uAccountInnerR,uFrameInnerR,uFrameR,uNavR,uAccountR;
-uniform vec2 uSplit;
-uniform vec4 uPlateR[4],uPlateInsetR[4];
-uniform vec4 uTile,uSquare,uDot,uProfile,uGear,uDown,uHomeLens,uPostLens,uSheetClip;
-uniform float uTileR,uSquareR;
-uniform vec2 uFeedInner;
-uniform vec3 uSearchLens;
-vec3 ink(vec3 color,float a){return mix(color,uInk,clamp(a,0.,1.));}
+vec3 ink(vec3 color,float a){return mix(color,vec3(.005,.125,.29),clamp(a,0.,1.));}
 float noise2(vec2 p){
  vec3 v=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));
  v+=dot(v,v.yzx+33.33);

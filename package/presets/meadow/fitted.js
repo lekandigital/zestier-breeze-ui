@@ -94,8 +94,6 @@ export function createFitted(rt, S, table, paper, geometry, {pass = null, materi
     uSelectedY: () => geometry.selectedY, uAvatars: () => geometry.avatars,
     uParams: params, uLayers: 4, uCoats: 13, dir, uInk: () => material.ink
   };
-  // Glass geometry read from the zb- elements (registration.js).
-  Object.assign(uniforms, geometry.glass);
   function draw(dest, key, body, soft = null) {
     size[0] = dest ? dest.width : width;
     size[1] = dest ? dest.height : height;
@@ -185,7 +183,11 @@ export function createFitted(rt, S, table, paper, geometry, {pass = null, materi
 
   // Draws the scene's own wallpaper and glass. Only the controls and accents are redrawn
   // while the plates are cached (selection, avatars and sheets move).
+  let lastFrost
   function paint() {
+    const frost = amount('panel')
+    if (lastFrost !== frost) platesCached = false
+    lastFrost = frost
     if (!platesCached) {
       src = wallpaper;
       if (sampleW !== W || sampleH !== H || span[0] !== W || span[1] !== H) {

@@ -5,7 +5,8 @@
   "scripts": {
     "start": "python3 -m http.server 8183 --bind 127.0.0.1",
     "build": "python3 package/engines/dusk/build.py && python3 package/engines/meadow/build.py",
-    "test": "node tests/snippets.mjs && node tests/docs.mjs"
+    "test": "node tests/snippets.mjs && node tests/docs.mjs",
+    "test:reference": "node tests/reference.mjs"
   },
   "devDependencies": {
     "playwright": "1.56.1",

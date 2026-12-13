@@ -1,7 +1,8 @@
+import {presetReady, engineEnabled} from '../../package/presets/index.js'
 // Spotify-style example: page markup, app behaviour and background picker.
 // Sources: winners/spotify/src/page.js, app.js, background.js (glass.js is now package/engines/aqua).
 import {mount} from '../../package/engines/aqua/index.js'
-import {scene} from './scene/scene.js'
+import {libraryScene} from '../../package/presets/aqua/scene.js'
 import {icon, svg, line, paint, dot} from '../../package/icons/icons.js'
 import {wordmark} from './logo.js'
 import {zipStore} from './zip.js'
@@ -75,7 +76,8 @@ document.getElementById("cover").style.setProperty("--album", "url(" + art("albu
 {
   // ?scene=0 draws the package material alone (no fitted light, no registration offsets).
   const flags = new URLSearchParams(location.search)
-  const zb = mount(document.getElementById('app'), {scene, sceneOff: flags.get('scene') === '0'})
+  const scene = await libraryScene(wallpaper)
+  const zb = mount(document.getElementById('app'), {engine:engineEnabled(), scene, sceneOff: flags.get('scene') === '0'})
   window.zb = zb
   window.useSource = (el, cleanup) => zb.setBackground(el, cleanup)
   window.setAeroBackground = el => zb.setBackground(el)
@@ -165,12 +167,12 @@ document.getElementById("cover").style.setProperty("--album", "url(" + art("albu
   function rowMarkup(id,index,secondary=false) {
     const {title,artist,length,cover,plays}=songs[id];
     return '<div class="'+(secondary?'resultRow':'track zb-track zb-row')+'" data-track="'+id+'" data-index="'+index+'">'+
-      '<button class="rowPlay zb-row__play zb-row__play" aria-label="Play '+esc(title)+'"><span class="num zb-row__lead zb-row__lead" aria-hidden="true">'+(index+1)+'</span>'+
+      '<button class="rowPlay zb-row__play" aria-label="Play '+esc(title)+'"><span class="num zb-row__lead" aria-hidden="true">'+(index+1)+'</span>'+
       (secondary?'<img src="'+art(cover)+'" alt="">':'')+
-      '<span class="trackTitle zb-row__title zb-row__title">'+esc(title)+'</span>'+(secondary?'':'<span class="plays zb-row__count zb-row__count">'+count(plays)+'</span>')+
-      '<span class="time zb-row__trail zb-row__trail">'+time(length)+'</span></button>'+
-      '<button class="rowArtist zb-row__sub zb-row__sub" aria-label="View artist '+esc(artist)+'">'+esc(artist)+'</button>'+
-      '<button class="rowSave zb-row__save zb-row__save"></button><button class="rowMore zb-row__more zb-row__more" aria-label="More options for '+esc(title)+'" aria-haspopup="menu">'+icon('more')+'</button></div>';
+      '<span class="trackTitle zb-row__title">'+esc(title)+'</span>'+(secondary?'':'<span class="plays zb-row__count">'+count(plays)+'</span>')+
+      '<span class="time zb-row__trail">'+time(length)+'</span></button>'+
+      '<button class="rowArtist zb-row__sub" aria-label="View artist '+esc(artist)+'">'+esc(artist)+'</button>'+
+      '<button class="rowSave zb-row__save"></button><button class="rowMore zb-row__more" aria-label="More options for '+esc(title)+'" aria-haspopup="menu">'+icon('more')+'</button></div>';
   }
   function highlightRows(){
     stage.querySelectorAll('[data-track]').forEach(row=>{
@@ -862,15 +864,15 @@ document.getElementById("cover").style.setProperty("--album", "url(" + art("albu
 (() => {
  const $=s=>document.getElementById(s),menu=$('bgMenu'),file=$('bgFile');
  let prev,alertTimeout;
- const original=new Image();original.src=wallpaper;
+ const original=window.zbWallpaper=new Image();original.src=wallpaper;
  let initializing=true;
  async function start(){
    if(!initializing)return;
    try{
     await Promise.all([window.setAeroBackground(original),...Array.from(document.images,im=>im.decode()),document.fonts.ready,document.fonts.load("750 123px Inter"),document.fonts.load("550 28px Albert"),document.fonts.load("675 29px Figtree"),document.fonts.load('700 125px "Aero Title"')]);
-    document.body.classList.add('ready');initializing=false;window.syncGlass();
+    document.body.classList.add('ready');initializing=false;window.syncGlass();presetReady();
    }catch(e){
-    if(!window.zb.canvas.getContext('webgl2').isContextLost())throw e;
+    if(!window.zb.canvas.getContext('webgl2')?.isContextLost())throw e;
    }
  }
  window.zb.canvas.addEventListener('webglcontextrestored',()=>{if(initializing)start().catch(showError)});

@@ -103,7 +103,7 @@ export function mount(root, options = {}) {
   root.prepend(canvas)
   const attrs = {alpha: false, antialias: false, depth: true, stencil: false, premultipliedAlpha: true,
     preserveDrawingBuffer: true, powerPreference: 'high-performance'}
-  const gl = canvas.getContext('webgl2', attrs)
+  const gl = options.engine !== false && canvas.getContext('webgl2', attrs)
   const zb = {status: 'css', reason: '', canvas, scene: false}
   if (!gl) return fallback('WebGL 2 is not available.')
   function fallback(reason) {
@@ -124,7 +124,7 @@ export function mount(root, options = {}) {
   function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s }
   function program(name) {
     if (programs[name]) return programs[name]
-    const vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, shaderSource(name === 'scene'))
+    const vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, name === 'registered' ? '#version 300 es\n'+scene.fragment : shaderSource(name === 'scene'))
     const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs)
     gl.bindAttribLocation(prog, 0, 'position'); gl.linkProgram(prog)
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS) && !gl.isContextLost()) {
@@ -416,6 +416,14 @@ export function mount(root, options = {}) {
     useScene = sceneFits()
     zb.scene = useScene
     u = read()
+    zb.registered = !!(useScene && scene.fragment && u.refrK===1 && !u.zbTint[3] &&
+      Math.abs(u.blurK-1)<.001 && Math.abs(num(rootStyle(),'--zb-radius',0)-44)<.01 &&
+      u.accent.every((v,i)=>Math.abs(v-[.354,.845,.12][i])<.001))
+    if (root.hasAttribute('data-zb-registered') !== zb.registered) {
+      root.toggleAttribute('data-zb-registered',zb.registered)
+      if (!zb.registered) u=read()
+    }
+    if (zb.registered) Object.assign(u,scene.uniforms(root,u))
     if (stream) setFit(stream.w, stream.h)
     dirty = true; schedule()
   }
@@ -433,7 +441,7 @@ export function mount(root, options = {}) {
     else gl['uniform' + v.length + 'fv'](l, v)
   }
   function render() {
-    const {prog, loc} = program(useScene ? 'scene' : 'core')
+    const {prog, loc} = program(zb.registered ? 'registered' : useScene ? 'scene' : 'core')
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.useProgram(prog); gl.bindVertexArray(vao)
@@ -553,11 +561,11 @@ export function mount(root, options = {}) {
   watchDpr()
   root.dataset.zbEngine = 'active'
   Object.assign(zb, {status: 'active', setBackground, invalidate: sync,
-    setScene(s) { scene = s; delete programs.scene; sync() },
+    setScene(s) { scene = s; delete programs.scene; delete programs.registered; sync() },
     destroy() {
       destroyed = true; dispose(stream); stream = null; ro.disconnect(); mo.disconnect()
       removeEventListener('resize', onResize); root.removeEventListener('scroll', onResize, true)
-      canvas.remove(); delete root.dataset.zbEngine
+      canvas.remove(); delete root.dataset.zbRegistered; delete root.dataset.zbEngine
     }})
   zb.ready = background ? setBackground(background).then(() => zb) : Promise.resolve(zb)
   return zb

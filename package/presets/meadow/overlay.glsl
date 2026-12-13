@@ -19,7 +19,7 @@ vec3 sheetEdge(vec2 p, vec3 c, vec4 b, float radius) {
 vec3 sheets(vec2 p,vec3 c) {
   for(int i=0;i<uSheetCount;i++){
     bool menu=uHasMenu && i==uSheetCount-1;
-    if(!menu && (p.x<uSheetClip.x||p.x>uSheetClip.z||p.y<uSheetClip.y||p.y>uSheetClip.w))continue;
+    if(!menu && (p.x<402.||p.x>1090.||p.y<275.||p.y>997.))continue;
     vec4 b=uSheets[i];
     if(any(lessThan(p,b.xy-2.)) || any(greaterThan(p,b.zw+2.)))continue;
     c=sheetEdge(p,c,b,uSheetRadii[i]);

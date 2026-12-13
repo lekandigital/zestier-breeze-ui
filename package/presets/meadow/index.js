@@ -1,4 +1,4 @@
-// Twitter-style example · scene layer (not part of the package).
+// Registered feed scene for the Meadow engine.
 // Everything here is fitted to the one original picture at its one size: the supplied wallpaper
 // and its grading (wall, meadow, bend, breeze, sun, extend), the fitted glass passes and their
 // records (materials.json, highlights.json, frost.json) and the registration of those records to
@@ -6,7 +6,7 @@
 // while match() holds; otherwise it draws the general material from the package.
 import {createFitted, materialTable} from './fitted.js';
 import {register, measure, PANES, LENSES, BUBBLES, TOLERANCE} from './registration.js';
-import {numbers, colour} from '../../../package/engines/meadow/meadow.mjs';
+import {numbers, colour} from '../../engines/meadow/meadow.mjs';
 
 const HERE = new URL('./', import.meta.url);
 const W = 1535, H = 1024;
@@ -30,12 +30,12 @@ async function text(file) {
 const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= TOLERANCE);
 
 // root: the zb-app element; its #art holds the registered zb- elements.
-export async function loadScene(root, {pass = null} = {}) {
+export async function loadScene(root, {pass = null, url} = {}) {
   const art = root.querySelector('#art');
   const wallpaper = new Image();
-  wallpaper.src = new URL('aero-bg.png', HERE).href;
+  wallpaper.src = url.href;
   const [S, tables] = await Promise.all([
-    Promise.all(SHADERS.map(async k => [k, await text(k + '.glsl')])).then(Object.fromEntries),
+    Promise.all(SHADERS.map(async k => [k, await text(k+'.glsl')])).then(Object.fromEntries),
     Promise.all(['materials.json', 'highlights.json', 'frost.json'].map(text)),
     wallpaper.decode()
   ]);
@@ -59,9 +59,7 @@ export async function loadScene(root, {pass = null} = {}) {
       fit = register(art, els);
       if (!fit.ok) { const reason = fit.reason; fit = null; return reason; }
       const [materials, highlights, frost] = tables.map(t => JSON.parse(t));
-      fit.patch({materials});
       table = materialTable(Object.assign({}, materials, highlights, frost));
-      geometry.glass = fit.uniforms;
       boxes = [...Object.keys(PANES), ...Object.keys(LENSES)].map(k => [els[k], measure(els[k], art)])
         .concat(els.bubbles.map(el => [el, measure(el, art)]));
       return '';
@@ -71,6 +69,7 @@ export async function loadScene(root, {pass = null} = {}) {
   }
   function knobs() {
     const cs = getComputedStyle(root), n = k => numbers(cs.getPropertyValue(k));
+    if ((n('--zb-radius') ?? 22) !== 22) return '--zb-radius';
     if ((n('--zb-scale') ?? 1) !== KNOBS.scale) return '--zb-scale';
     if ((n('--zb-refraction') ?? 1) !== KNOBS.refraction) return '--zb-refraction';
     const a = colour(cs.getPropertyValue('--zb-accent')), b = colour(KNOBS.accent);

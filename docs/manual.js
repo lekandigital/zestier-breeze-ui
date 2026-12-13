@@ -58,12 +58,12 @@ section('Getting started','quickstart','Quick start','book',
     </button>
   </section>
 </main>`)+
-  '<h3>Use a live sample</h3><p>In the playground, copy HTML and CSS into a page alongside this one. Add the JavaScript in a module script after the markup. Paths are relative to <code>docs/</code>. The sample actions simulate playback and keep posts in memory.</p>')
+  '<h3>Embed the full example</h3><p>Serve <code>examples/</code> and <code>package/</code> from the same origin as your page. Copy the playground HTML and CSS, then add its JavaScript in a module script after the markup. Paths are relative to <code>docs/</code>. The preset loads the same interactive page at its original dimensions and scales it to fit.</p>')
 section('Getting started','examples','Examples','box',
-  '<p>Open a full-size composition to compare the glass with the matching reference. These pages include the original example content, backgrounds, and scene-specific details. Meadow’s reference intentionally leaves the feed text blank.</p>'+
+  '<p>The playground and full examples share the same pages, stylesheets and WebGL programs. Reset restores the original scene. Meadow’s reference intentionally leaves the feed text blank.</p>'+
   table(['Style','Playground','Full example'],[['dusk','Dusk','Music player','music-player'],['meadow','Meadow','Social feed','twitter'],['aqua','Aqua','Music library','spotify']].map(([key,label,name,path])=>['<i class="dot '+key+'"></i>'+label,'<a href="#'+key+'">'+name+'</a>','<a target="_blank" rel="noopener" href="../examples/'+path+'/">Open '+label+' ↗</a>'])))
 section('Foundations','tokens','Design tokens','tokens',
-  '<p>Set these properties on the element with <code>data-zb-style</code>. The table shows defaults at scale 1. Size in the playground is relative to the available space. Its CSS tab gives the effective scale.</p>'+
+  '<p>Set these properties on the element with <code>data-zb-style</code>. The table shows defaults at scale 1. Size zooms the complete example. The JavaScript tab includes any overrides. Custom settings can switch the renderer to a shader that adapts to your changes.</p>'+
   table(['Property','Dusk','Meadow','Aqua','Effect'],[
     ['scale','1','1','1','Component size'],['radius','39px','22px','22px','Pane corners'],['blur','41px','10px','8px','Frost strength'],['refraction','1','1','1','Edge distortion in WebGL'],['accent','#31e2f1','#0876de','color(srgb .354 .845 .12)','Selected controls'],['tint','transparent','transparent','transparent','Glass overlay']
   ].map(([key,...cells])=>[tag('--zb-'+key),...cells]))+
@@ -81,7 +81,7 @@ function components(id,title,icon,desc,rows,code) {
     media:['dusk','music-player/assets/background.png']
   }[id]
   const markup = '<div class="zb-app zb-stage" data-zb-style="'+style+'"\n     style="min-height: 200px; background-image: url(../examples/'+art+')">\n'+code.split('\n').map(line=>'  '+line).join('\n')+'\n</div>'
-  section('Components',id,title,icon,'<p>'+desc+'</p><div class="specimen">'+markup+'</div>'+table(['Class','Style','Usage'],rows.map(([cls,...rest])=>[tag('.zb-'+cls),...rest]))+sample('HTML · CSS fallback',markup))
+  section('Components',id,title,icon,'<p>'+desc+'</p><p>CSS fallback · <a href="#'+style+'">See the live '+style[0].toUpperCase()+style.slice(1)+' example ↗</a></p><div class="specimen">'+markup+'</div>'+table(['Class','Style','Usage'],rows.map(([cls,...rest])=>[tag('.zb-'+cls),...rest]))+sample('HTML · CSS fallback',markup))
 }
 components('surfaces','Surfaces','layers','Choose a pane for the main area, then nest wells or cards to separate content.',[
   ['panel','All','Main glass surface'],['panel--rear','Dusk','Second pane behind the player'],['panel--clear','Meadow','More background transmission'],['panel--frosted','Aqua','Stronger blur on sidebars'],['card','Meadow','Inset content surface'],['well','All','Recessed list or control area'],['bar','Aqua','Bottom playback surface']
@@ -116,7 +116,7 @@ components('media','Media','player','A player combines artwork, track informatio
     <div class="zb-progress" style="--zb-value: .36" aria-hidden="true"></div>
   </div>
 </div>`)
-section('Resources','engine','Glass engine','code','<p>CSS supplies a fallback. For optical distortion, mount the matching WebGL 2 module after the background loads. Use the same image in CSS to keep it visible when the engine is off. Switch to Optical grid in the playground to inspect refraction.</p>'+
+section('Resources','engine','Glass engine','code','<p>The playground uses <a href="../package/presets/index.js">mountPreset</a> for the original layouts and optical effects. For your own layout, mount the matching WebGL 2 module after the background loads. Use the same image in CSS to keep it visible when the engine is off. Switch to Optical grid in the playground to inspect refraction.</p>'+
  sample('JavaScript module',`import {mount} from '/package/engines/meadow/index.js'
 const root = document.querySelector('[data-zb-style="meadow"]')
 const background = new Image()

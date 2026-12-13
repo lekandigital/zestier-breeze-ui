@@ -226,3 +226,9 @@
 .zb-player .zb-list {height:100%;padding-top:calc(4 * var(--zb-u))}
 .zb-player .zb-time {display:flex;justify-content:space-between;margin-top:.5em}
 .zb-player .zb-transport {margin:1.28em auto 0}
+
+/* Tracking of defocused lines in the player, measured at the two-times layout. */
+[data-zb-style="dusk"] .zb-cue[data-distance="2"] .zb-cue__body{letter-spacing:calc(-.04 * var(--zb-u))}
+[data-zb-style="dusk"] .zb-cue[data-distance="2"]:has(~.zb-cue[aria-current=true]) .zb-cue__line:first-child{letter-spacing:calc(.0625 * var(--zb-u))}
+[data-zb-style="dusk"] .zb-cue[aria-current=true]~.zb-cue[data-distance="2"] .zb-cue__line:first-child{letter-spacing:calc(-.1175 * var(--zb-u))}
+[data-zb-style="dusk"] .zb-cue[aria-current=true]~.zb-cue[data-distance="2"] .zb-cue__line+.zb-cue__line{letter-spacing:calc(.006 * var(--zb-u))}

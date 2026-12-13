@@ -80,7 +80,7 @@ function cornerRadii(el, cs) {
   return r.map(v => v * f);
 }
 
-function mount(root, {background = null, scene = null} = {}) {
+function mount(root, {engine = true, background = null, scene = null} = {}) {
   const api = {status: 'starting', reason: '', scene: scene ? 'off' : 'none', sceneReason: '', frames: 0, gpu: ''};
   const canvas = document.createElement('canvas');
   canvas.className = 'zb-engine';
@@ -100,6 +100,7 @@ function mount(root, {background = null, scene = null} = {}) {
     api.invalidate = api.destroy = () => {};
     return api;
   }
+  if (!engine) return fallback('Disabled');
   let rt;
   try { rt = createRuntime(canvas); } catch (error) { return fallback(error.message); }
   api.gpu = rt.gpu;

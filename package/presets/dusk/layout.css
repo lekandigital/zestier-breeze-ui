@@ -17,7 +17,7 @@ body.moved{cursor:default}
 .sleeve{left:calc(-70.1875 * var(--zb-u));top:calc(-70.1875 * var(--zb-u));width:calc(331.5 * var(--zb-u));height:calc(331.5 * var(--zb-u))}
 .now-playing .zb-title{left:calc(290.525 * var(--zb-u));top:calc(20.5 * var(--zb-u));max-width:calc(471 * var(--zb-u))}
 .now-playing .zb-meta{left:calc(291 * var(--zb-u));top:calc(62 * var(--zb-u))}
-.tracks-well{left:calc(23.375 * var(--zb-u));top:calc(124.8125 * var(--zb-u));width:calc(793.6875 * var(--zb-u));height:calc(528.1875 * var(--zb-u))}
+.tracks-well{left:calc(23.375 * var(--zb-u));top:calc(124.8125 * var(--zb-u));width:calc(793.6875 * var(--zb-u));height:calc(528.4375 * var(--zb-u))}
 .tracks{left:calc(2.125 * var(--zb-u));top:calc(2.1875 * var(--zb-u));width:calc(789.5 * var(--zb-u));height:calc(524.5 * var(--zb-u));padding-top:calc(140 * var(--zb-u));scroll-padding-top:calc(140 * var(--zb-u))}
 .now-playing .zb-time{top:calc(666 * var(--zb-u))}
 .elapsed{right:calc(742.8 * var(--zb-u))}

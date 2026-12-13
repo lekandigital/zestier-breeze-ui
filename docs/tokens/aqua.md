@@ -131,4 +131,4 @@ strengths (0..1) or, for the bar, 0..255 code values. Defaults are the winner's 
 The fine profile of each surface (gaussian widths and depths of rims and bevels, the lens bevel and button-rim coefficients
 O:325-367, the ivory disc P:241-275, the bar rim shapes P:150-224) stays in `package/engines/aqua/aqua.glsl.js` as written by the
 winner: they describe the material's shape, not a value a page would set. Values fitted to the one picture (reflections, light
-patches, per-control corrections, the bar's measured profile) are in `examples/spotify/scene/scene.glsl.js`, not in the package.
+patches, per-control corrections, the bar's measured profile) are in the shaders under `package/presets/aqua/`.

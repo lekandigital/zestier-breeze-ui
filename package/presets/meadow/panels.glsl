@@ -64,8 +64,8 @@ vec3 plateLight(vec2 p,vec3 a,float e,int kind){
  return a;
 }
 vec3 plate(vec2 p,vec3 c,vec4 b,vec4 ib,int kind){
- vec4 radii=kind==0?uPlateR[0]:kind==1?uPlateR[1]:kind==2?uPlateR[2]:uPlateR[3];
- vec4 insetRadii=kind==0?uPlateInsetR[0]:kind==1?uPlateInsetR[1]:kind==2?uPlateInsetR[2]:uPlateInsetR[3];
+ vec4 radii=kind==0?vec4(22.69,22.09,19.78,19.96):kind==1?vec4(19.79,19.85,24.65,24.54):kind==2?vec4(22.1,22.12,22.24,21.74):vec4(21.83,19.38,20.86,19.35);
+ vec4 insetRadii=kind==0?vec4(18.69,18.7,16.36,16.87):kind==1?vec4(19.81,17.55,20.91,20.14):kind==2?vec4(18.2,17.7,18.56,17.87):vec4(16.9,15.64,16.6,16.61);
  float r=roundCorner(p,b,radii),ir=roundCorner(p,ib,insetRadii);
  float d=rr(p,b,r);
  if(d>20.)return c;

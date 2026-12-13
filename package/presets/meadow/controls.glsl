@@ -1,7 +1,7 @@
 vec3 inset(vec2 p,vec3 c){
- float d=rr(p,uTile,uTileR);
+ float d=rr(p,vec4(1131.08,177.68,1442.53,308.84),21.28);
  if(d>23.)return c;
- float ds=rr(p-vec2(-.4,3.6),uTile,uTileR);
+ float ds=rr(p-vec2(-.4,3.6),vec4(1131.08,177.68,1442.53,308.84),21.28);
  c=mix(c,vec3(.08,.47,.8),gauss(max(0.,ds),4.23)*.152+band(d,1.15,.76)*.134);
  if(d>1.25)return c;
 #ifndef LIVE
@@ -16,10 +16,10 @@ vec3 inset(vec2 p,vec3 c){
  a+=.0072*vapor(p);
  c=mix(c,a,cover(d-.23));
 #ifndef LIVE
- vec4 bounds=uSquare;
- float e=rr(p,bounds,uSquareR);
+ vec4 bounds=vec4(1141.33,190.63,1245.83,297.66);
+ float e=rr(p,bounds,13.57);
  if(e>13.)return c;
- float off=rr(p-vec2(.45,2.4),bounds,uSquareR);
+ float off=rr(p-vec2(.45,2.4),bounds,13.57);
  c=ink(c,.034*gauss(max(0.,off),2.81)+.027*band(e,.79,.58));
  a=mix(squareLight(p,soft(p)),tileLight(p,soft(p)),.043);
  a=shine(a,.811*band(e,.0,.57)+.094*band(e,-1.,2.));
@@ -31,7 +31,7 @@ vec3 inset(vec2 p,vec3 c){
 uniform vec3 uAvatars;
 vec3 rowAvatar(vec2 p,vec3 c){
  // Avatar material follows the row. Clip at the feed's polished inner lip.
- float edge=min(p.y-uFeedInner.x,uFeedInner.y-p.y);
+ float edge=min(p.y-274.12,996.58-p.y);
  if(edge<-.71)return c;
  for(int i=0;i<3;i++){
   float y=uAvatars[i];
@@ -43,16 +43,16 @@ vec3 controls(vec2 p){
  vec3 c=scene(p);
  if(p.x<370.){
   if(uSelectedY>0. && abs(p.y-uSelectedY)<45.)c=ppHome(p,c);
-  if(p.y<720.)return jewel(p,c,uDot.xy,uDot.zw,1);
+  if(p.y<720.)return jewel(p,c,vec2(309.52,257.61),vec2(13.83,13.48),1);
   if(p.y<839.)return ppPost(p,c);
-  return jewel(p,c,uProfile.xy,uProfile.zw,3);
+  return jewel(p,c,vec2(87.02,936.34),vec2(30.65,30.63),3);
  }
  if(p.x<1097.){
   if(p.y<270.)return frostedPill(p,c,p.x>976.);
   if(p.x<490.)return rowAvatar(p,c);
  }else{
-  if(p.y<112.)return jewel(p,c,uGear.xy,uGear.zw,0);
-  if(p.y>754.)return jewel(p,c,uDown.xy,uDown.zw,2);
+  if(p.y<112.)return jewel(p,c,vec2(1435.39,63.17),vec2(22.72,21.64),0);
+  if(p.y>754.)return jewel(p,c,vec2(1421.12,793.35),vec2(18.13,17.63),2);
   return inset(p,c);
  }
  return c;

@@ -149,3 +149,6 @@ html.zb-desktop--aqua{color-scheme:dark;font:550 28px Figtree,Arial,sans-serif;c
 :where(.zb-desktop--aqua) .zb-sheet input{font-size:36px;background:#062f4d6e;border:2px solid #eeffff7d;border-radius:18px;cursor:text}
 :where(.zb-desktop--aqua) .zb-sheet.lightbox img{border-radius:18px}
 :where(.zb-desktop--aqua) .zb-sheet.lightbox button{border-radius:50%;font-size:46px;background:#062844ae}
+/* The original shader paints these planes itself. Keeping transparent DOM
+ * layers over them changes Chromium's compositing of text and filtered icons. */
+.zb-desktop--aqua [data-zb-registered] :is(.zb-window,.zb-bar,.zb-well--deep){display:none}

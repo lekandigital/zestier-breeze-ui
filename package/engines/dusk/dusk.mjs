@@ -79,14 +79,14 @@ function size(img) {
     : img instanceof HTMLImageElement ? [img.naturalWidth, img.naturalHeight] : [img.width, img.height]
 }
 
-function mount(root, {background = null, scene = null, glyphs = GLYPHS} = {}) {
+function mount(root, {engine = true, background = null, scene = null, glyphs = GLYPHS} = {}) {
   const canvas = document.createElement('canvas')
   canvas.className = 'zb-engine'
   canvas.setAttribute('aria-hidden', 'true')
   if (getComputedStyle(root).position === 'static') root.style.position = 'relative'
   root.prepend(canvas)
   const api = {status: 'starting', reason: '', frames: 0}
-  const gl = canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'})
+  const gl = engine && canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'})
   if (!gl) return fallback('WebGL 2 is not available.')
 
   let glyphImg = null
@@ -112,10 +112,10 @@ function mount(root, {background = null, scene = null, glyphs = GLYPHS} = {}) {
     if (!gl.getShaderParameter(obj, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(obj))
     return obj
   }
-  function makePass(...names) {
+  function makePass(registered, ...names) {
     const prg = gl.createProgram()
     const vs = shader(gl.VERTEX_SHADER, SHADERS.vertex)
-    const parts = ['base', 'backdrop', ...names].map(n => n === 'backdrop' && sceneGlsl ? sceneGlsl : SHADERS[n])
+    const parts = registered ? ['base',...names].map(n => scene.shaders[n]) : ['base', 'backdrop', ...names].map(n => n === 'backdrop' && sceneGlsl ? sceneGlsl : SHADERS[n])
     const fs = shader(gl.FRAGMENT_SHADER, parts.join('\n'))
     gl.attachShader(prg, vs); gl.attachShader(prg, fs); gl.linkProgram(prg)
     gl.deleteShader(vs); gl.deleteShader(fs)
@@ -305,11 +305,16 @@ function mount(root, {background = null, scene = null, glyphs = GLYPHS} = {}) {
     return u
   }
 
+  let specialized, general
+  function programs(registered) {
+    const pass = (...names) => makePass(registered, ...names)
+    return {reduce:pass('panels','reduce'),blur:pass('blur'),surface:pass('panels','surface'),screen:pass('controls','screen')}
+  }
   function prepare() {
     gl.disable(gl.DITHER)
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE)
     fp16 = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float')
-    passes = {reduce: makePass('panels', 'reduce'), blur: makePass('blur'), surface: makePass('panels', 'surface'), screen: makePass('controls', 'screen')}
+    specialized = null; general = programs(false); passes = general
     art = texture(); artImg = null
     glyph = texture()
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
@@ -340,7 +345,14 @@ function mount(root, {background = null, scene = null, glyphs = GLYPHS} = {}) {
       if (sw && sh) { if (sw !== sourceWidth || sh !== sourceHeight) install(source); else upload(sourceTex, source); blurDirty = true }
       refresh = false
     }
-    const gk = JSON.stringify([u.uExtent, u.pnBody, u.pnWing, u.pnList, u.pnLyrics, u.pnSleeve, u.uArt, u.uBodyR, u.uWingR, u.uListR, u.uLyricsR, u.uSleeveR,
+    const registered = !!(scene?.shaders && scene.matches(u))
+    passes = registered ? (specialized ??= programs(true)) : general
+    api.scene = registered
+    if (registered) {
+      u.uWingRect = [2280,445.75,994.5,1310.5]
+      if (Math.abs(u.sigmaRear-87)<.001) u.sigmaRear=87
+    }
+    const gk = JSON.stringify([registered, u.uExtent, u.pnBody, u.pnWing, u.pnList, u.pnLyrics, u.pnSleeve, u.uArt, u.uBodyR, u.uWingR, u.uListR, u.uLyricsR, u.uSleeveR,
       u.pnLip, u.uBend, u.uFrontT, u.uRearT, u.uRearHaze, u.uRearSoft, u.uShadow, u.uContact, u.uTint, u.uTintColor, u.sigmaFront, u.sigmaRear, u.uHasWing, u.uHasSleeve, u.uOverlapMirror])
     const ck = JSON.stringify([u.uControl, u.railValue, u.railActive, hover, down, u.ctCenter, u.ctOuter, u.ctMic, u.uRailBox, u.uAccentTurn])
     const viewDirty = gk !== geomKey
@@ -350,7 +362,7 @@ function mount(root, {background = null, scene = null, glyphs = GLYPHS} = {}) {
     const s = Math.max(u.uExtent[0] / sourceWidth, u.uExtent[1] / sourceHeight)
     const uni = {...u, uCover: [s * sourceWidth, s * sourceHeight], uOriginal: +(!!scene && source === scene.background),
       uRail: [u.railValue, u.railActive], uHover: [hover, down]}
-    const wingRect = u.uWingRect, region = [0, 0, ...u.uExtent]
+    const wingRect = u.uWingRect, region = registered ? [1920-u.uExtent[0]/2,1080-u.uExtent[1]/2,...u.uExtent] : [0,0,...u.uExtent]
     const a = target('wingA', Math.ceil(wingRect[2] / 8), Math.ceil(wingRect[3] / 8), true)
     const b = target('wingB', Math.ceil(wingRect[2] / 8), Math.ceil(wingRect[3] / 8), true)
     const c = target('mainA', Math.ceil(region[2] / 8), Math.ceil(region[3] / 8), false)

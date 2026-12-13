@@ -54,8 +54,8 @@ float rimAlpha(float alpha,float x,float U,int row){
 }
 vec3 searchRim(vec3 c,vec2 p,vec2 q,float dx,float d,float upper,float lower){
     // Apparent reflectivity varies around the rim.
-    float L=smoothstep(0.0,18.0,-q.x-uSearchLens.z+2.0);
-    float R=smoothstep(0.0,18.0,q.x-uSearchLens.z+2.0);
+    float L=smoothstep(0.0,18.0,-q.x-153.459597+2.0);
+    float R=smoothstep(0.0,18.0,q.x-153.459597+2.0);
     float U=smoothstep(-15.0,15.0,-q.y);
     float width=mix(0.458505,0.464625,U)*(1.0-L-R)+0.619731*L+0.729582*R;
     float alpha=mix(0.465689,0.186092,U)*(1.0-L-R)+0.167259*L+0.260135*R;
@@ -155,7 +155,7 @@ vec3 searchOutside(vec3 bg,vec2 p,float d,float upper,float lower){
     return shine(bg*(1.-shadow),scatter*ramp(-13.,-8.,d));
 }
 vec3 searchBody(vec2 p,vec2 q,float d,float upper,float lower){
-    vec2 z=lensPoint(p,q,uSearchLens.z,20.5,d);
+    vec2 z=lensPoint(p,q,153.459597,20.5,d);
     float slope=smoothstep(1130.,1318.,p.x);
     vec3 body=headerRay(p,z,.405-.421*slope);
     float bright=smoothstep(.50,.94,headerBrightness(body));
@@ -204,8 +204,8 @@ vec3 originalSearch(vec2 p,vec3 bg,vec2 q,float dx,float d){
     c+=srGauss((d-1.352211)/0.93)*((-0.04)*lower-tone*upper)*(vec3(233.,209.,236.)-c);
     // Narrow internal bevel and exterior contact shadow.
     vec3 outerGlass=backdrop*(1.0-0.063573*srGauss((d+0.9)/0.75)*(1.0-0.55*upper));
-    float edge=0.055488+(0.064047-0.055488)*smoothstep(0.0,12.0,-q.x-uSearchLens.z+1.0)
-              +(0.02712-0.055488)*smoothstep(0.0,12.0,q.x-uSearchLens.z+1.0)+0.01*lower;
+    float edge=0.055488+(0.064047-0.055488)*smoothstep(0.0,12.0,-q.x-153.459597+1.0)
+              +(0.02712-0.055488)*smoothstep(0.0,12.0,q.x-153.459597+1.0)+0.01*lower;
     outerGlass*=1.0-edge*srGauss((d+1.4)/0.30843);
     outerGlass+=srGauss((d+0.860184)/1.117258)*upper*(0.061932*smoothstep(0.,220.,p.x-1120.)+(0.033127))*(vec3(180.,226.,255.)-outerGlass);
     outerGlass+=srGauss((d+1.73521)/0.60761)*lower*0.0*(vec3(0.,50.,130.)-outerGlass);
@@ -224,8 +224,8 @@ vec3 originalSearch(vec2 p,vec3 bg,vec2 q,float dx,float d){
 #endif
 vec3 searchGlass(vec2 p,vec3 bg) {
     if (p.x<1032.0 || p.x>1409.0 || p.y<29.0 || p.y>97.0) return bg;
-    vec2 q=p-uSearchLens.xy;
-    float dx=abs(q.x)-uSearchLens.z;
+    vec2 q=p-vec2(1220.569392, 62.930926);
+    float dx=abs(q.x)-153.459597;
     vec3 curve=q.x<0.0 ? vec3(-0.183038,0.235571,0.200633) : vec3(-0.4,-0.18345,0.028057);
     float bend=dot(curve,vec3(1.,smoothstep(0.,15.,-q.y),smoothstep(0.,15.,q.y)));
     float d=mix(20.431166,20.512899,smoothstep(-6.,6.,q.y))-length(vec2(max(dx,0.0),q.y))
