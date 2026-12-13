@@ -10,6 +10,8 @@ Run `npm start` from this directory with Python 3 available. Open [the playgroun
 - [Meadow](http://localhost:8183/docs/#meadow) shows the original feed with search and local posting. The reference intentionally leaves the post text blank.
 - [Aqua](http://localhost:8183/docs/#aqua) shows a library with artwork, track selection and a playback bar.
 
+[Compare each original inspiration with its live demo](http://localhost:8183/docs/compare/). Drag the divider or use the arrow keys. Select **Live demo** to interact with it. **Reset** reloads the initial state. The unchanged source images in `docs/compare/originals/` are excluded from the toolkit and its license.
+
 Switch to **Optical grid** to see the effects of blur and refraction. Turning off **Glass engine** shows the CSS fallback. Playback controls simulate time without streaming audio. Switching styles or toggling the engine reloads the example. Token values persist per style until reset or reload.
 
 ## Use the package

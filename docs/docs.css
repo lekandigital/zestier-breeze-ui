@@ -105,3 +105,5 @@ body:has(.expanded){overflow:hidden}
 #manual p.references{margin-top:16px;font-size:14px}
 .copy>svg{width:16px}
 #source code{white-space:pre}
+
+@media(max-width:650px){.example-links{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px}.example-links a:nth-child(even){justify-self:end}}

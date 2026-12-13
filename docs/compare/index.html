@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare · Zestier Breeze UI</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../../package/styles/workbench.css">
+  <link rel="stylesheet" href="../docs.css">
+  <link rel="stylesheet" href="compare.css">
+  <script type="module" src="compare.js"></script>
+</head>
+<body class="zb-workbench">
+  <header class="top">
+    <a class="brand" href="../"><img src="../mark.svg" width="36" height="36" alt="">Zestier Breeze <span>UI</span></a>
+    <div class="zb-tabs" role="group" aria-label="Choose an example">
+      <button class="zb-tab" data-style="dusk"><i></i>Dusk</button>
+      <button class="zb-tab" data-style="meadow"><i></i>Meadow</button>
+      <button class="zb-tab" data-style="aqua"><i></i>Aqua</button>
+    </div>
+    <a class="tool" id="playground" href="../">Playground ↗</a>
+  </header>
+  <main>
+    <div class="workspace">
+      <div class="legend">
+        <a id="original" target="_blank" rel="noopener">Inspiration ↗</a>
+        <span id="guide">Drag to compare</span>
+        <a id="example" target="_blank" rel="noopener">Live demo ↗</a>
+      </div>
+      <div id="stage" aria-busy="true">
+        <div id="live"></div>
+        <img id="art" alt="" draggable="false">
+        <input type="range" min="0" max="100" value="50" step="1" id="split" aria-label="Amount of original inspiration shown">
+        <div id="divider" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="42" height="42"><path d="M12 11l-5 5 5 5m8-10 5 5-5 5"/></svg>
+        </div>
+        <div id="loading" role="status">Loading comparison…</div>
+      </div>
+      <div class="commands">
+        <button class="tool" id="reset" aria-label="Reset example" title="Reset example"><i data-i="reset"></i><span>Reset</span></button>
+        <div class="zb-tabs" role="group" aria-label="Comparison mode">
+          <button class="zb-tab" data-position="100">Inspiration</button>
+          <button class="zb-tab" data-position="50">Split</button>
+          <button class="zb-tab" data-position="0">Live demo</button>
+        </div>
+        <button class="tool" id="focus" aria-label="Expand comparison" title="Expand comparison"></button>
+      </div>
+    </div>
+    <p id="note" role="status"></p>
+  </main>
+</body>
+</html>

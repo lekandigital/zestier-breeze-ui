@@ -79,6 +79,7 @@ function show(name, reset=false) {
   if (reset || !states[name]) states[name] = {...defaults(name),background:'default'}
   document.querySelectorAll('[data-style]').forEach(el=>el.ariaPressed=String(el.dataset.style===name))
   $('#open').href=src
+  $('#compare').href='compare/#'+name
   $('#preset-files').href='../package/presets/'+name+'/layout.css'
   $('#files').href='https://github.com/lekandigital/zestier-breeze-ui/tree/main/examples/'+paths[name]
   $('#status').textContent=''
