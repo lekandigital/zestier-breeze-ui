@@ -1,0 +1,338 @@
+/* Zestier Breeze · meadow style (Twitter-style winner, GPT-6.3 Astra). MIT, Copyright (c) 2026 lekandigital
+ * Clear blue glass over a bright sky and meadow. Load after zestier-breeze.css:
+ *   <main class="zb-app" data-zb-style="meadow"> … </main>
+ * Every default is the winner's exact value; docs/tokens/meadow.md says where each one came from.
+ * Material tokens (--zb-meadow-glass-*) are read per element by engines/meadow; lengths are at --zb-scale 1. */
+@property --zb-meadow-glass-depth{syntax:'<length>';inherits:true;initial-value:0px}
+@property --zb-meadow-glass-rim{syntax:'<length>';inherits:true;initial-value:0px}
+@property --zb-meadow-glass-frost{syntax:'<length>';inherits:true;initial-value:0px}
+
+[data-zb-style="meadow"] {
+  /* Top-level knobs (1 = the winner) */
+  --zb-scale: 1;
+  --zb-radius: 22px;
+  --zb-blur: 10px;
+  --zb-accent: #0876de;
+  --zb-tint: rgb(255 255 255 / 0);
+  --zb-refraction: 1;
+
+  /* Dark absorption colour of the glass edges (display RGB 0..1) */
+  --zb-meadow-ink: .005 .125 .29;
+  /* Film grain over the finished glass (1 = the winner's) */
+  --zb-meadow-grain: 1;
+  /* Fill behind the glass when there is no background picture */
+  --zb-meadow-backdrop: #073965;
+
+  /* Shapes (radii follow --zb-radius) */
+  --zb-meadow-panel-radius: calc(var(--zb-radius) * 15 / 11);
+  --zb-meadow-card-radius: var(--zb-radius);
+  --zb-meadow-well-radius: calc(var(--zb-radius) * 7 / 11);
+}
+
+/* Glass material. depth: how far the edge bends the background; haze: frosted share of the
+ * transmitted light; milk: share of the body colour (light); rim: width of the polished bevel;
+ * bevel: fitted rim profile (engines/meadow/materials.json row); frost: blur radius (x --zb-blur / 10px);
+ * sheen: top reflection (strength, x as a fraction of the width, y below the top, half width, half height). */
+[data-zb-style="meadow"] .zb-panel {
+  --zb-meadow-glass-depth: calc(6 * var(--zb-u));
+  --zb-meadow-glass-haze: .92;
+  --zb-meadow-glass-milk: .15;
+  --zb-meadow-glass-light: .38 .72 .99;
+  --zb-meadow-glass-rim: calc(5.5 * var(--zb-u));
+  --zb-meadow-glass-bevel: 2;
+  --zb-meadow-glass-frost: calc(2.4226 * var(--zb-u));
+  --zb-meadow-glass-sheen: .31 .14 10 67 31;
+}
+[data-zb-style="meadow"] .zb-sidebar.zb-panel {
+  --zb-meadow-glass-depth: calc(8.5 * var(--zb-u));
+  --zb-meadow-glass-haze: .88;
+  --zb-meadow-glass-milk: .19;
+  --zb-meadow-glass-bevel: 1;
+  --zb-meadow-glass-sheen: .48 .42 9 183 42;
+}
+[data-zb-style="meadow"] .zb-panel--clear {
+  --zb-meadow-glass-haze: .73;
+  --zb-meadow-glass-milk: .085;
+  --zb-meadow-glass-bevel: 0;
+  --zb-meadow-glass-sheen: .61 .5 2 101 46;
+}
+[data-zb-style="meadow"] .zb-card {
+  --zb-meadow-glass-depth: calc(6.5 * var(--zb-u));
+  --zb-meadow-glass-haze: .97;
+  --zb-meadow-glass-milk: .76;
+  --zb-meadow-glass-light: .948 .971 1;
+  --zb-meadow-glass-rim: calc(5 * var(--zb-u));
+  --zb-meadow-glass-bevel: 3;
+  --zb-meadow-glass-frost: calc(4.8289 * var(--zb-u));
+  --zb-meadow-glass-sheen: .21 .787 3 90 54;
+}
+[data-zb-style="meadow"] .zb-card--list {
+  --zb-meadow-glass-milk: .695;
+  --zb-meadow-glass-bevel: 4;
+  --zb-meadow-glass-sheen: 0;
+}
+[data-zb-style="meadow"] .zb-card--tinted {
+  --zb-meadow-glass-haze: .88;
+  --zb-meadow-glass-milk: .43;
+  --zb-meadow-glass-light: .82 .92 1;
+  --zb-meadow-glass-bevel: 5;
+  --zb-meadow-glass-sheen: .13 .042 17 75 113;
+}
+[data-zb-style="meadow"] .zb-card--clear {
+  --zb-meadow-glass-haze: .63;
+  --zb-meadow-glass-milk: .12;
+  --zb-meadow-glass-light: .82 .95 .99;
+  --zb-meadow-glass-bevel: 6;
+  --zb-meadow-glass-sheen: 0;
+}
+[data-zb-style="meadow"] .zb-card--raised {
+  --zb-meadow-glass-depth: calc(6 * var(--zb-u));
+  --zb-meadow-glass-haze: .78;
+  --zb-meadow-glass-milk: .17;
+  --zb-meadow-glass-light: .16 .68 .98;
+  --zb-meadow-glass-shadow: .08 .47 .8;
+  --zb-meadow-glass-frost: calc(2.7009 * var(--zb-u));
+}
+[data-zb-style="meadow"] .zb-well {
+  --zb-meadow-glass-milk: .2;
+  --zb-meadow-glass-light: .78 .87 .97;
+  --zb-meadow-glass-frost: 0px;
+}
+[data-zb-style="meadow"] :is(.zb-search, .zb-pill, .zb-icon-button--glass, .zb-avatar, .zb-badge, .zb-button--glass, .zb-nav-item) {
+  --zb-meadow-glass-haze: .55;
+  --zb-meadow-glass-milk: .23;
+  --zb-meadow-glass-light: .79 .89 .98;
+  --zb-meadow-glass-frost: calc(2.7009 * var(--zb-u));
+}
+[data-zb-style="meadow"] .zb-avatar { --zb-meadow-glass-milk: .19; --zb-meadow-glass-light: .57 .8 .97 }
+[data-zb-style="meadow"] .zb-icon-button--glass { --zb-meadow-glass-milk: .42 }
+[data-zb-style="meadow"] :is(.zb-button--glass.zb-button--primary, .zb-nav-item) { --zb-meadow-glass-milk: .29 }
+[data-zb-style="meadow"] .zb-bubble { --zb-meadow-glass-milk: .9; --zb-meadow-glass-light: .83 .92 .99; --zb-meadow-glass-frost: 0px }
+[data-zb-style="meadow"] .zb-sparkle { --zb-meadow-glass-milk: .9; --zb-meadow-glass-light: 1 .991 .94; --zb-meadow-glass-frost: 0px }
+[data-zb-style="meadow"] .zb-sheet { --zb-meadow-glass-frost: 0px }
+
+/* Shapes */
+[data-zb-style="meadow"] .zb-panel { border-radius: var(--zb-meadow-panel-radius) }
+[data-zb-style="meadow"] .zb-card { border-radius: var(--zb-meadow-card-radius) }
+[data-zb-style="meadow"] .zb-well { border-radius: var(--zb-meadow-well-radius) }
+[data-zb-style="meadow"] :is(.zb-search, .zb-pill, .zb-button, .zb-nav-item, .zb-icon-button, .zb-avatar, .zb-badge, .zb-bubble, .zb-sparkle) { border-radius: 999px }
+
+/* ───────────── Components (CSS). Translated from the winner's ui.css and composer.css. ───────────── */
+/* Pictographs come from the system colour-emoji font; letters and digits keep the UI font. */
+@font-face {
+  font-family: zb-meadow-emoji;
+  src: local("Apple Color Emoji"), local("Noto Color Emoji"), local("Segoe UI Emoji");
+  unicode-range: U+1F000-1FAFF, U+2600-26FF, U+2700-27BF;
+}
+[data-zb-style="meadow"] {
+  --zb-meadow-font: zb-meadow-emoji, "Segoe UI", system-ui, sans-serif;
+  --zb-meadow-text: #153e6a;
+  color-scheme: light;
+  font: calc(15 * var(--zb-u))/1.4 var(--zb-meadow-font);
+  color: var(--zb-meadow-text);
+  background-color: var(--zb-meadow-backdrop);
+}
+:where([data-zb-style="meadow"] *) { margin: 0; padding: 0; border: 0 }
+[data-zb-style="meadow"] :is(button, input, textarea, select) { font: inherit; color: inherit; background: none; border-radius: 0 }
+[data-zb-style="meadow"] button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color .12s, box-shadow .12s, color .12s, filter .12s }
+[data-zb-style="meadow"] button:disabled { cursor: default; opacity: .55 }
+[data-zb-style="meadow"] :where(button, input, textarea, [tabindex]):focus-visible {
+  outline: calc(2 * var(--zb-u)) solid var(--zb-accent); outline-offset: calc(2 * var(--zb-u)); box-shadow: 0 0 0 calc(5 * var(--zb-u)) #ffffffca }
+[data-zb-style="meadow"] .zb-icon { pointer-events: none }
+/* A page background picture: hidden while the engine draws the background itself. */
+[data-zb-style="meadow"][data-zb-engine="active"] .zb-backdrop { visibility: hidden }
+/* Parts a scene paints itself while it is on. */
+[data-zb-style="meadow"][data-zb-scene="on"] .zb-scene-drawn { visibility: hidden }
+
+/* Hit controls: clear until hovered, focused, expanded or pressed (the engine draws any glass). */
+[data-zb-style="meadow"] :is(.zb-icon-button, .zb-nav-item, .zb-avatar, .zb-badge, .zb-pill, .zb-button--glass, button.zb-card)::before {
+  position: absolute; content: ""; inset: calc(1 * var(--zb-u)); border-radius: inherit; opacity: 0;
+  background: linear-gradient(155deg, #ffffff8c, transparent 40%), linear-gradient(#b8e7ff61, #2382ea38 68%, #a2e7fd6e);
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) white, inset 0 calc(-1 * var(--zb-u)) calc(1 * var(--zb-u)) #fff9, 0 calc(2 * var(--zb-u)) calc(5 * var(--zb-u)) #0a40844a; transition: opacity .115s }
+@media (hover: hover) {
+  [data-zb-style="meadow"] :is(.zb-icon-button, .zb-nav-item, .zb-avatar, .zb-badge, .zb-pill, .zb-button--glass, button.zb-card):hover::before { opacity: .8 }
+}
+[data-zb-style="meadow"] :is(.zb-icon-button, .zb-nav-item, .zb-avatar, .zb-badge, .zb-pill, .zb-button--glass, button.zb-card):is(:focus-visible, [aria-expanded="true"])::before { opacity: .8 }
+[data-zb-style="meadow"] :is(.zb-icon-button, .zb-nav-item, .zb-avatar, .zb-badge, .zb-pill, .zb-button--glass, button.zb-card):is(:active, [aria-pressed="true"])::before {
+  opacity: 1; box-shadow: inset 0 calc(1 * var(--zb-u)) calc(5 * var(--zb-u)) #00348366, 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) #fffc; background-color: #49adff5c }
+[data-zb-style="meadow"] .zb-icon-button--rotates .zb-icon { transition: transform .16s }
+[data-zb-style="meadow"] .zb-icon-button--rotates[aria-expanded="true"] .zb-icon { transform: rotate(.5turn) }
+
+/* Reactions */
+[data-zb-style="meadow"] .zb-icon-button--like[aria-pressed="true"] { color: white; font-size: calc(21 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-icon-button--like[aria-pressed="true"] .zb-icon { visibility: hidden }
+[data-zb-style="meadow"] .zb-icon-button--like[aria-pressed="true"]::after { position: absolute; inset: 0; display: grid; place-items: center; content: "♥";
+  font: calc(22 * var(--zb-u))/1 "Segoe UI Symbol", sans-serif; color: #e22c68; text-shadow: 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) #fff }
+[data-zb-style="meadow"] .zb-icon-button--like[aria-pressed="true"]::before { background-color: #ffc5d67a }
+[data-zb-style="meadow"] .zb-icon-button--repost[aria-pressed="true"] { color: white; font-size: calc(21 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-icon-button--repost[aria-pressed="true"] .zb-icon { filter: hue-rotate(-59deg) saturate(4) brightness(.84) }
+[data-zb-style="meadow"] .zb-icon-button--repost[aria-pressed="true"]::before { background-color: #76f5c377 }
+[data-zb-style="meadow"] .zb-icon-button--marked .zb-icon { filter: hue-rotate(140deg) saturate(3) }
+[data-zb-style="meadow"] .zb-count { font-size: calc(14 * var(--zb-u)); color: #134881 }
+
+/* Avatar drawn in CSS (a letter on a glass disc), for content the engine does not draw */
+[data-zb-style="meadow"] .zb-avatar--initial { background: linear-gradient(160deg, #ffffff97, #59b1f455 70%, #e2fbff96);
+  border: calc(1 * var(--zb-u)) solid #fffd; color: #2869a5; box-shadow: 0 calc(1 * var(--zb-u)) calc(4 * var(--zb-u)) #194a7040; font-size: calc(22 * var(--zb-u)) }
+
+/* Search capsule */
+[data-zb-style="meadow"] .zb-search { border-radius: calc(40 * var(--zb-u)); transition: box-shadow .13s; overflow: hidden }
+[data-zb-style="meadow"] .zb-search > button { border-radius: calc(32 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-search .zb-icon { color: white }
+[data-zb-style="meadow"] .zb-search > button:active { background: #004c9a47 }
+[data-zb-style="meadow"] .zb-search > input { font-size: calc(18 * var(--zb-u)); caret-color: white; color: white; -webkit-text-fill-color: white;
+  text-shadow: 0 0 calc(1.2 * var(--zb-u)) #002346f0, 0 calc(1 * var(--zb-u)) calc(2.2 * var(--zb-u)) #002042d9, 0 0 calc(4 * var(--zb-u)) #0828468c; user-select: text; outline: none; box-shadow: none }
+[data-zb-style="meadow"] .zb-search > input::-webkit-search-cancel-button { display: none }
+@media (hover: hover) { [data-zb-style="meadow"] .zb-search:hover { box-shadow: inset 0 0 calc(9 * var(--zb-u)) #fff9 } }
+[data-zb-style="meadow"] .zb-search:focus-within { box-shadow: 0 0 0 calc(2 * var(--zb-u)) white, 0 0 calc(10 * var(--zb-u)) #9ceaff }
+[data-zb-style="meadow"] .zb-search > button:focus-visible { outline: calc(2 * var(--zb-u)) solid white; outline-offset: calc(-4 * var(--zb-u)) }
+
+/* Lists and rows */
+[data-zb-style="meadow"] .zb-list { border-radius: calc(23 * var(--zb-u)); scrollbar-width: none; overscroll-behavior: contain; overflow-anchor: none }
+[data-zb-style="meadow"] .zb-list:focus-visible { outline-offset: calc(-5 * var(--zb-u)); box-shadow: none }
+[data-zb-style="meadow"] .zb-row { color: #17395f }
+[data-zb-style="meadow"] .zb-row .zb-text { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text }
+[data-zb-style="meadow"] .zb-row .zb-title { overflow-wrap: anywhere; font-size: calc(15 * var(--zb-u)); font-weight: 650 }
+[data-zb-style="meadow"] .zb-meta { font-weight: 400; opacity: .82; font-size: .9em }
+[data-zb-style="meadow"] .zb-row--card { font-size: calc(18 * var(--zb-u)); isolation: isolate }
+[data-zb-style="meadow"] .zb-row--card::before { content: ""; position: absolute; z-index: -1; border-radius: calc(19 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-cover { display: block; border-radius: calc(14 * var(--zb-u)); box-shadow: 0 calc(2 * var(--zb-u)) calc(6 * var(--zb-u)) #10375944 }
+[data-zb-style="meadow"] .zb-option { display: block; width: 100%; text-align: left; border-radius: calc(13 * var(--zb-u)); overflow-wrap: anywhere;
+  border: calc(1 * var(--zb-u)) solid #fff; background: #f3fcff99; box-shadow: 0 calc(1 * var(--zb-u)) calc(3 * var(--zb-u)) #0652a139 }
+[data-zb-style="meadow"] .zb-option:is(:hover, [aria-pressed="true"]) { background: linear-gradient(100deg, #91ceff, #fff9) }
+[data-zb-style="meadow"] .zb-option:active { box-shadow: inset 0 calc(2 * var(--zb-u)) calc(5 * var(--zb-u)) #1d639f66; filter: brightness(.95) }
+
+/* Sheets: dialogs (zb-sheet) and in-page glass boxes (zb-sheet--inline) */
+[data-zb-style="meadow"] .zb-sheet { border: calc(1 * var(--zb-u)) solid #ffffffe6; border-radius: calc(21 * var(--zb-u)); font-size: calc(15 * var(--zb-u));
+  scrollbar-width: thin; overscroll-behavior: contain; animation: zb-meadow-appear .13s ease-out both }
+[data-zb-style="meadow"] .zb-sheet--inline { border-radius: calc(16 * var(--zb-u)); animation: none }
+[data-zb-style="meadow"] .zb-sheet--inline,
+[data-zb-style="meadow"] .zb-toast {
+  background: radial-gradient(ellipse 88% 42% at 20% -7%, #fff9, transparent),
+    linear-gradient(160deg, #fff6, transparent 36%), linear-gradient(178deg, #def0ffc7, #d6edffb8 69%, #effdffc9);
+  -webkit-backdrop-filter: blur(var(--zb-blur)) saturate(1.24); backdrop-filter: blur(var(--zb-blur)) saturate(1.24);
+  border: calc(1 * var(--zb-u)) solid #ffffffe6;
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) white, inset 0 calc(-2 * var(--zb-u)) calc(4 * var(--zb-u)) #ffffffc2, inset 0 0 calc(11 * var(--zb-u)) #558cba3b,
+    0 calc(1 * var(--zb-u)) calc(2 * var(--zb-u)) #0c467942, 0 calc(6 * var(--zb-u)) calc(18 * var(--zb-u)) #022d5b35 }
+[data-zb-style="meadow"] .zb-sheet:not(.zb-sheet--inline),
+[data-zb-style="meadow"] .zb-row--card::before {
+  -webkit-backdrop-filter: blur(calc(var(--zb-blur) / 2)) saturate(1.23); backdrop-filter: blur(calc(var(--zb-blur) / 2)) saturate(1.23);
+  background: radial-gradient(ellipse 92% 43% at 17% -14%, #ffffffc9, transparent),
+    linear-gradient(157deg, #ffffff55, transparent 42%),
+    linear-gradient(178deg, #def0ffb3, #d6edff98 74%, #effdffac);
+  box-shadow: inset 0 0 0 calc(2 * var(--zb-u)) #c1dbff40, inset 0 0 0 calc(3 * var(--zb-u)) #fff8, inset 0 calc(1 * var(--zb-u)) calc(2 * var(--zb-u)) white,
+    inset 0 calc(-2 * var(--zb-u)) calc(5 * var(--zb-u)) #ffffff9e, 0 calc(1 * var(--zb-u)) calc(2 * var(--zb-u)) #0c467942, 0 calc(6 * var(--zb-u)) calc(18 * var(--zb-u)) #022d5b35 }
+[data-zb-style="meadow"] .zb-sheet .zb-title { font-size: calc(16 * var(--zb-u)); font-weight: 650 }
+[data-zb-style="meadow"] .zb-heading { font-size: calc(19 * var(--zb-u)); overflow-wrap: anywhere }
+[data-zb-style="meadow"] .zb-text--large { font-size: calc(17 * var(--zb-u)); overflow-wrap: anywhere }
+[data-zb-style="meadow"] .zb-sheet p { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text }
+[data-zb-style="meadow"] .zb-sheet p + p { border-top: calc(1 * var(--zb-u)) solid #4284c12b }
+[data-zb-style="meadow"] .zb-close { border-radius: 50%; font-size: calc(21 * var(--zb-u)); line-height: 1; background: #ffffff54; color: #1a578c }
+[data-zb-style="meadow"] .zb-sheet .zb-button { border-radius: calc(12 * var(--zb-u)); text-align: left; background-color: #fcffff47; overflow-wrap: anywhere }
+[data-zb-style="meadow"] :is(.zb-sheet .zb-button, .zb-close):hover { background-color: #fff9; box-shadow: 0 calc(1 * var(--zb-u)) calc(3 * var(--zb-u)) #1867c02b }
+[data-zb-style="meadow"] :is(.zb-sheet .zb-button, .zb-close):active { background-color: #9cd4ff9e; box-shadow: inset 0 calc(1 * var(--zb-u)) calc(4 * var(--zb-u)) #0f68cc55 }
+[data-zb-style="meadow"] .zb-sheet--inline .zb-button[aria-pressed="true"] { background: #a3dcff }
+[data-zb-style="meadow"] .zb-sheet:not(.zb-sheet--inline) .zb-button[aria-pressed="true"]::after { content: "✓"; float: right; color: #006cd5 }
+[data-zb-style="meadow"] .zb-sheet :is(input, textarea),
+[data-zb-style="meadow"] .zb-field:not(.zb-field--bare) { background: #ffffffb0; border: calc(1 * var(--zb-u)) solid #7caadd82; border-radius: calc(11 * var(--zb-u)); box-shadow: inset 0 calc(1 * var(--zb-u)) calc(3 * var(--zb-u)) #16478229 }
+[data-zb-style="meadow"] .zb-sheet textarea { resize: vertical }
+[data-zb-style="meadow"] .zb-field--small { font-size: calc(14 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-sheet .zb-button--emoji { font: calc(22 * var(--zb-u)) zb-meadow-emoji, system-ui, sans-serif; text-align: center }
+[data-zb-style="meadow"] .zb-button--glyph { font-size: calc(21 * var(--zb-u)); line-height: 1 }
+[data-zb-style="meadow"] .zb-cover--thumb { border-radius: calc(9 * var(--zb-u)); box-shadow: 0 calc(1 * var(--zb-u)) calc(4 * var(--zb-u)) #15599345 }
+[data-zb-style="meadow"] .zb-sheet .zb-button--media { font-size: calc(16 * var(--zb-u)) }
+
+/* Primary button (CSS-filled) */
+[data-zb-style="meadow"] .zb-button--primary:not(.zb-button--glass) { text-align: center; font-weight: 600; color: white; text-shadow: 0 calc(1 * var(--zb-u)) calc(2 * var(--zb-u)) #004390;
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) #fff8, 0 calc(2 * var(--zb-u)) calc(4 * var(--zb-u)) #00438543; border: calc(1 * var(--zb-u)) solid #fffe;
+  background: linear-gradient(170deg, #ffffff73, transparent 38%), linear-gradient(#26b4fc, #0065cc 75%, #0e9dea); border-radius: calc(22 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-button--primary:not(.zb-button--glass):hover { filter: brightness(1.12) }
+[data-zb-style="meadow"] .zb-button--primary:not(.zb-button--glass):active { filter: brightness(.89) }
+
+/* Labels inside capsule buttons; a glass button that can act fills its label. */
+[data-zb-style="meadow"] .zb-label { position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: calc(14 * var(--zb-u)); font-weight: 600; color: #14578a; text-shadow: 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) white }
+[data-zb-style="meadow"] .zb-pill > .zb-label { font-size: calc(12 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-button--glass:not([aria-disabled="true"]) > .zb-label {
+  inset: calc(1 * var(--zb-u)); color: white; text-shadow: 0 calc(1 * var(--zb-u)) calc(2 * var(--zb-u)) #004390; border-radius: calc(23 * var(--zb-u));
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) #fff, inset 0 calc(-1 * var(--zb-u)) calc(2 * var(--zb-u)) #ceffffd9, 0 calc(2 * var(--zb-u)) calc(5 * var(--zb-u)) #10447b59;
+  background: linear-gradient(162deg, #ffffff92, transparent 45%), linear-gradient(#18bafaed, #0061d1f7 73%, #159df2df) }
+[data-zb-style="meadow"] .zb-button--glass:not([aria-disabled="true"]):hover > .zb-label { filter: brightness(1.14) }
+[data-zb-style="meadow"] .zb-button--glass:not([aria-disabled="true"]):active > .zb-label { filter: brightness(.90) }
+
+/* Fields */
+[data-zb-style="meadow"] .zb-field--bare { resize: none; scrollbar-width: thin; border-radius: calc(15 * var(--zb-u)); color: #0d345d;
+  font: calc(18 * var(--zb-u))/calc(24 * var(--zb-u)) var(--zb-meadow-font); caret-color: #006de6; user-select: text;
+  transition: box-shadow .12s, background-color .12s }
+[data-zb-style="meadow"] .zb-field--bare.zb-field--compact { line-height: calc(21 * var(--zb-u)) }
+@media (hover: hover) { [data-zb-style="meadow"] .zb-field--bare:hover { background-color: #f6fdff33; box-shadow: inset 0 calc(1 * var(--zb-u)) calc(4 * var(--zb-u)) #10447b33 } }
+[data-zb-style="meadow"] .zb-field--bare:focus { outline: 0; background-color: #f6fdff61;
+  box-shadow: 0 calc(1 * var(--zb-u)) calc(2 * var(--zb-u)) white, inset 0 0 0 calc(1 * var(--zb-u)) #2c83cb8c, inset 0 calc(2 * var(--zb-u)) calc(7 * var(--zb-u)) #10447b30 }
+
+/* Chips (draft attachments) */
+[data-zb-style="meadow"] .zb-chip { background: linear-gradient(#ffffffa6, #b8e2ff78); border: calc(1 * var(--zb-u)) solid #fff;
+  box-shadow: 0 calc(2 * var(--zb-u)) calc(4 * var(--zb-u)) #00438526; font-size: calc(14 * var(--zb-u)); border-radius: calc(12 * var(--zb-u)) }
+[data-zb-style="meadow"] .zb-chip > :is(img, video) { border-radius: calc(8 * var(--zb-u)); object-fit: cover }
+[data-zb-style="meadow"] .zb-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+[data-zb-style="meadow"] .zb-chip > button { border-radius: 50%; font: calc(19 * var(--zb-u))/calc(26 * var(--zb-u)) system-ui, sans-serif; color: #155993; background-color: #fff6 }
+[data-zb-style="meadow"] .zb-chip > button:hover { background-color: #fffd }
+[data-zb-style="meadow"] .zb-chip > button:active { background-color: #95d3ff }
+
+/* Toast */
+[data-zb-style="meadow"] .zb-toast { border-radius: calc(23 * var(--zb-u)); text-align: center; pointer-events: none; animation: zb-meadow-appear .15s ease-out }
+[data-zb-style="meadow"] .zb-toast:empty { display: none }
+
+@keyframes zb-meadow-appear { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { [data-zb-style="meadow"] :is(*, *::before) { transition: none !important; animation: none !important } }
+[data-zb-style="meadow"][data-zb-motion="reduce"] :is(*, *::before) { transition: none !important; animation: none !important }
+
+/* CSS-only glass (no engine, or WebGL unavailable): the engine-drawn surfaces get a CSS body. */
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) :is(.zb-panel, .zb-card) {
+  -webkit-backdrop-filter: blur(var(--zb-blur)) saturate(1.24); backdrop-filter: blur(var(--zb-blur)) saturate(1.24);
+  border: calc(1 * var(--zb-u)) solid #ffffffd0;
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) white, inset 0 calc(-2 * var(--zb-u)) calc(4 * var(--zb-u)) #ffffff9c, inset 0 0 calc(11 * var(--zb-u)) #558cba30, 0 calc(1 * var(--zb-u)) calc(2 * var(--zb-u)) #0c467930, 0 calc(6 * var(--zb-u)) calc(18 * var(--zb-u)) #022d5b25 }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-panel { background: linear-gradient(170deg, #ffffff38, transparent 30%), linear-gradient(#61b8fd2e, #61b8fd24) }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-sidebar.zb-panel { background: linear-gradient(170deg, #ffffff40, transparent 30%), linear-gradient(#61b8fd36, #61b8fd30) }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-panel--clear { background: linear-gradient(170deg, #ffffff30, transparent 22%), linear-gradient(#61b8fd18, #61b8fd12) }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-card { background: linear-gradient(170deg, #ffffff70, transparent 40%), linear-gradient(#f2f8ffc0, #f2f8ffb4) }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-card--list { background: linear-gradient(#f2f8ffb0, #f2f8ffa8) }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-card--tinted { background: linear-gradient(170deg, #ffffff50, transparent 40%), linear-gradient(#d1ebff70, #d1ebff68) }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-card--clear { background: linear-gradient(#d1f2fd20, #d1f2fd1c) }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-card--raised { background: linear-gradient(170deg, #ffffff60, transparent 50%), linear-gradient(#29adfa30, #29adfa28);
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) white, 0 calc(3 * var(--zb-u)) calc(8 * var(--zb-u)) #1478cc40 }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-well { background: linear-gradient(#c7def733, #c7def72b); box-shadow: inset 0 calc(1 * var(--zb-u)) calc(3 * var(--zb-u)) #00205040, 0 calc(1 * var(--zb-u)) 0 #ffffffd0 }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) :is(.zb-search, .zb-pill, .zb-icon-button--glass, .zb-avatar:not(.zb-avatar--initial), .zb-badge, .zb-button--glass:not(.zb-button--primary)) {
+  -webkit-backdrop-filter: blur(calc(var(--zb-blur) * .27)); backdrop-filter: blur(calc(var(--zb-blur) * .27));
+  background: linear-gradient(#ffffff59, #c9e3fa3a 55%, #ffffff40);
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) #fffe, inset 0 calc(-1 * var(--zb-u)) calc(2 * var(--zb-u)) #0a3c7833, 0 calc(1 * var(--zb-u)) calc(3 * var(--zb-u)) #0a3c7838 }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) :is(.zb-button--primary.zb-button--glass, .zb-nav-item[aria-current="page"]) {
+  background: linear-gradient(color-mix(in srgb, var(--zb-accent) 55%, white), var(--zb-accent) 48%, color-mix(in srgb, var(--zb-accent) 80%, white));
+  box-shadow: inset 0 calc(1 * var(--zb-u)) calc(1 * var(--zb-u)) #fffc, inset 0 calc(-2 * var(--zb-u)) calc(3 * var(--zb-u)) #ffffff66, 0 calc(2 * var(--zb-u)) calc(5 * var(--zb-u)) #00306a55 }
+[data-zb-style="meadow"]:not([data-zb-engine="active"]) .zb-bubble {
+  background: radial-gradient(circle at 32% 28%, #fffffff0 0 12%, transparent 24%), radial-gradient(circle, #d8f0ff30 55%, #ffffffa0 72%, #003c7030 100%) }
+
+/* Feed, search and composer */
+[data-zb-style="meadow"] .zb-feed {
+  display:flex; gap:1em; font-size:calc(16 * var(--zb-u));
+}
+.zb-feed .zb-sidebar {width:11.8em}
+.zb-feed .zb-nav-item {color:#052c53;text-shadow:0 1px 4px #fffa}
+.zb-feed .zb-nav-item[aria-current] {color:white;text-shadow:0 1px 3px #044591}
+.zb-feed .zb-main {width:28em;display:grid;gap:.82em;padding:1em}
+.zb-feed .zb-search {position:relative;display:flex;gap:.66em;align-items:center;padding:.56em 1em;color:white}
+.zb-feed .zb-search input {min-width:0;width:100%;font-size:1em}
+.zb-feed input::placeholder {color:inherit;opacity:.86}
+.zb-feed .zb-card {padding:.84em 1em}
+.zb-feed .zb-field {min-width:0;flex:1;padding:.45em;font-size:1em}
+.zb-feed .zb-button.zb-button--primary:not(.zb-button--glass) {padding:.4em 1em;background:linear-gradient(#ffffff4a,transparent 60%),var(--zb-accent)}
+.zb-feed .zb-list {height:19.6em;overflow:auto;padding-block:.15em}
+.zb-feed .zb-row {display:flex;gap:.8em;padding:.86em 0;align-items:flex-start}
+.zb-feed .zb-row + .zb-row {border-top:1px solid #3578a83b}
+.zb-feed .zb-avatar {position:relative;width:2.32em;height:2.32em;flex:none;display:grid;place-items:center;font-weight:700;background:linear-gradient(155deg,#efffff,#70c1ff);box-shadow:inset 0 0 0 1px #fff9,0 2px 5px #0945812b}
+.zb-feed .zb-row:nth-child(2n) .zb-avatar {background:linear-gradient(150deg,#f8ffdb,#75d6ab)}
+.zb-feed .zb-row:nth-child(3n) .zb-avatar {background:linear-gradient(150deg,#ffe8fc,#b4a0ed)}
+.zb-feed .zb-row .zb-title {font-size:1em}
+.zb-feed .zb-text {margin:.18em 0 .48em;line-height:1.34}
+.zb-feed .zb-icon-button {display:inline-flex;position:relative;align-items:center;gap:.44em;font-size:.87em;padding:.25em .6em}
+.zb-feed .zb-icon-button[aria-pressed=true] {color:#aa154d}
+.zb-feed .zb-icon-button[aria-pressed=true] svg {fill:currentColor}

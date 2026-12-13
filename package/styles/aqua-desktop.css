@@ -1,0 +1,151 @@
+/* Optional full-window variant. Add zb-desktop--aqua to the document element.
+ * Used by the large media library. Sizes below are in the 2x artboard coordinate space. */
+@media(prefers-reduced-motion:reduce){:where(.zb-desktop--aqua) *{animation:none!important;transition:none!important}}
+:where(.zb-desktop--aqua) *{box-sizing:border-box}
+html.zb-desktop--aqua{color-scheme:dark;font:550 28px Figtree,Arial,sans-serif;color:white;background:#085997}
+
+:where(.zb-desktop--aqua) .zb-artboard{user-select:none;opacity:0}
+:where(.zb-desktop--aqua) .ready .zb-artboard{opacity:1}
+:where(.zb-desktop--aqua) button, :where(.zb-desktop--aqua) input{color:inherit;font:inherit;cursor:pointer;border:none;background:none;letter-spacing:inherit}
+:where(.zb-desktop--aqua) button{text-align:left;transition:background-color .12s,filter .12s,box-shadow .12s}
+:where(.zb-desktop--aqua) button:hover{background-color:#e4faff18;filter:brightness(1.1)}
+:where(.zb-desktop--aqua) button:active{background-color:#052a5128;filter:brightness(.88)}
+:where(.zb-desktop--aqua) button:disabled{cursor:default}
+:where(.zb-desktop--aqua) button:focus-visible, :where(.zb-desktop--aqua) input:focus-visible, :where(.zb-desktop--aqua) [tabindex]:focus-visible{outline:4px solid #fff7a0;outline-offset:-3px;box-shadow:0 0 0 3px #03264bba}
+:where(.zb-desktop--aqua) header button, :where(.zb-desktop--aqua) nav button, :where(.zb-desktop--aqua) .zb-album>button, :where(.zb-desktop--aqua) footer button{border-radius:60px}
+:where(.zb-desktop--aqua) header, :where(.zb-desktop--aqua) nav, :where(.zb-desktop--aqua) .zb-playlist-region, :where(.zb-desktop--aqua) .zb-album, :where(.zb-desktop--aqua) footer{text-shadow:0 1px 5px #00436e57}
+:where(.zb-desktop--aqua) button{text-shadow:inherit}
+:where(.zb-desktop--aqua) .zb-brand{font:750 43px Inter;letter-spacing:-2.2px;text-shadow:0 3px 8px #00356284}
+:where(.zb-desktop--aqua) .zb-brand svg{filter:drop-shadow(0 4px 7px #0038599e)}
+:where(.zb-desktop--aqua) .zb-back, :where(.zb-desktop--aqua) .zb-forward{color:#e4f8ff;filter:drop-shadow(0 2px 3px #07385a80)}
+:where(.zb-desktop--aqua) .zb-forward{color:#b3def7}
+:where(.zb-desktop--aqua) .zb-search{color:#d9f2ff;border-radius:50px}
+:where(.zb-desktop--aqua) .zb-search svg{filter:drop-shadow(0 2px 3px #00355e33)}
+:where(.zb-desktop--aqua) .zb-search:focus-within{box-shadow:inset 0 0 0 3px #f7ffcf}
+:where(.zb-desktop--aqua) .zb-search__input{cursor:text;outline:none;box-shadow:none;font:550 28px Albert;letter-spacing:-.67px;text-shadow:0 1px 3px #08437b66}
+:where(.zb-desktop--aqua) .zb-search__input::placeholder{color:inherit;opacity:1}
+:where(.zb-desktop--aqua) .zb-upgrade, :where(.zb-desktop--aqua) .zb-profile, :where(.zb-desktop--aqua) .zb-bell{font-size:28px;letter-spacing:-.4px;font-weight:680;text-shadow:0 2px 5px #00457580}
+:where(.zb-desktop--aqua) .zb-upgrade svg{filter:drop-shadow(0 0 5px #003e63)}
+:where(.zb-desktop--aqua) .zb-bell{color:#def5ff;filter:drop-shadow(0 2px 4px #00386386)}
+:where(.zb-desktop--aqua) .zb-profile img{border-radius:50%;box-shadow:0 4px 10px #0040739e}
+:where(.zb-desktop--aqua) .zb-profile span{white-space:nowrap;text-overflow:ellipsis}
+:where(.zb-desktop--aqua) .zb-windows{border-radius:0 0 11px 11px;box-shadow:0 0 0 2px #c0eaff,0 3px 5px #0051926b}
+:where(.zb-desktop--aqua) .zb-windows button{border:2px solid #effaffae;border-radius:0;background:linear-gradient(#7eabca80 38%,#2361a484 40%,#4489c9aa 83%,#c9f3ff88);box-shadow:inset 0 0 5px 1px #163763}
+:where(.zb-desktop--aqua) .zb-windows .zb-close{background:linear-gradient(#fd9b85 36%,#b13424 41%,#d7654f 85%,#c14739)}
+:where(.zb-desktop--aqua) .zb-windows button:hover{filter:brightness(1.25)}
+:where(.zb-desktop--aqua) .zb-windows svg{filter:drop-shadow(0 0 2px #111) drop-shadow(0 1px 1px #222)}
+:where(.zb-desktop--aqua) nav button{font-size:29.5px;font-weight:670;letter-spacing:-.32px;color:#dbf0f8;border-radius:32px}
+:where(.zb-desktop--aqua) nav button.active{color:white}
+:where(.zb-desktop--aqua) nav svg{filter:drop-shadow(0 1px 3px #00355952)}
+:where(.zb-desktop--aqua) .zb-playlist-region h2{font-size:27px;font-weight:665;letter-spacing:-.36px;line-height:34px}
+:where(.zb-desktop--aqua) .zb-create, :where(.zb-desktop--aqua) .zb-collapse{border-radius:50%;color:#d2edff}
+:where(.zb-desktop--aqua) .zb-lists, :where(.zb-desktop--aqua) .zb-tracks{overscroll-behavior:contain;scrollbar-width:none}
+:where(.zb-desktop--aqua) .zb-item{border-radius:18px;letter-spacing:-.46px;white-space:nowrap}
+:where(.zb-desktop--aqua) .zb-item img{border-radius:10px;box-shadow:0 0 0 2px #c0eaff66,0 3px 8px #00193670,0 -1px 3px #06284099}
+:where(.zb-desktop--aqua) .zb-item:first-child img{box-shadow:0 0 0 2px #132e6780,0 2px 8px #00335c99}
+:where(.zb-desktop--aqua) .zb-item span{line-height:34px;white-space:nowrap;text-overflow:ellipsis}
+:where(.zb-desktop--aqua) .zb-item__title{font-size:29px;font-weight:675}
+:where(.zb-desktop--aqua) .zb-item__meta{color:#d7edf5;font-size:27.5px;font-weight:540}
+:where(.zb-desktop--aqua) .zb-item:first-child .zb-item__meta{font-size:26.4px}
+:where(.zb-desktop--aqua) .zb-item.active{background:#dcf5ff35}
+:where(.zb-desktop--aqua) .zb-scrollbar{touch-action:none;cursor:pointer;border-radius:18px}
+:where(.zb-desktop--aqua) .zb-scrollbar i{border-radius:15px;background:linear-gradient(90deg,#d0ebfb,#e8f9ff 70%,#fffffff2);box-shadow:0 0 6px #cdf6ff,inset 0 1px 5px #fff,0 3px 6px #005f913d}
+:where(.zb-desktop--aqua) .zb-scrollbar:hover i{background:white}
+:where(.zb-desktop--aqua) .zb-album .zb-cover{border-radius:16px}
+:where(.zb-desktop--aqua) .zb-cover img{border-radius:13px}
+:where(.zb-desktop--aqua) .zb-eyebrow{font-size:32px;font-weight:700;line-height:40px;letter-spacing:-.45px}
+:where(.zb-desktop--aqua) h1{font:750 123px/145px Inter;letter-spacing:-2.65px;white-space:nowrap;transform:scaleX(1.025);text-shadow:0 6px 14px #003c7199,0 0 4px #00305770}
+:where(.zb-desktop--aqua) .zb-artist{font-size:31px;letter-spacing:-.15px;font-weight:725}
+:where(.zb-desktop--aqua) .zb-artist img{border-radius:50%;box-shadow:0 0 0 1px #eefbff82,0 2px 6px #004b7252}
+:where(.zb-desktop--aqua) .zb-meta{font:530 31px/40px Figtree;letter-spacing:-.4px;color:#c7e7f3}
+:where(.zb-desktop--aqua) .zb-icon-button--primary:hover, :where(.zb-desktop--aqua) .zb-icon-button--disc:hover{box-shadow:0 0 20px 3px #c2ffff99,inset 0 0 20px #fff8}
+:where(.zb-desktop--aqua) .zb-album-save, :where(.zb-desktop--aqua) .zb-download, :where(.zb-desktop--aqua) .zb-album-more{filter:drop-shadow(0 1px 3px #03466a99)}
+:where(.zb-desktop--aqua) .zb-column-labels{line-height:43px;font-size:27.5px;color:#d8f0f8;font-weight:680;letter-spacing:-.3px}
+:where(.zb-desktop--aqua) .zb-track{white-space:nowrap;font-size:29px;letter-spacing:-.55px}
+:where(.zb-desktop--aqua) .zb-track:not(.current)::after{content:"";background:linear-gradient(90deg,transparent,#ffffff38 8%,#fff4 65%,transparent)}
+:where(.zb-desktop--aqua) .zb-track .zb-row__play{border-radius:22px}
+:where(.zb-desktop--aqua) .zb-track .zb-row__lead{place-items:center}
+:where(.zb-desktop--aqua) .zb-row__lead svg{filter:drop-shadow(0 0 3px #08507a88)}
+:where(.zb-desktop--aqua) .zb-row__title{line-height:34px;font-weight:675}
+:where(.zb-desktop--aqua) .zb-track .zb-row__sub{line-height:31px;font-size:25.5px;color:#daedf5;letter-spacing:-.2px;font-weight:540}
+:where(.zb-desktop--aqua) .zb-track .zb-row__count, :where(.zb-desktop--aqua) .zb-track .zb-row__trail{font-size:26px;letter-spacing:-.55px;font-weight:525}
+:where(.zb-desktop--aqua) .zb-track .zb-row__trail{font-size:27px}
+:where(.zb-desktop--aqua) .zb-track .zb-row__save, :where(.zb-desktop--aqua) .zb-track .zb-row__more{border-radius:50%}
+:where(.zb-desktop--aqua) .zb-track .zb-row__save:not(.saved){opacity:0}
+:where(.zb-desktop--aqua) .zb-track:hover .zb-row__save, :where(.zb-desktop--aqua) .zb-track:focus-within .zb-row__save{opacity:1}
+:where(.zb-desktop--aqua) .zb-row__save.saved{filter:drop-shadow(0 2px 5px #00485a80)}
+:where(.zb-desktop--aqua) footer button{color:#d5eef6;filter:drop-shadow(0 2px 4px #00131e59)}
+:where(.zb-desktop--aqua) .zb-thumbnail{border-radius:13px;box-shadow:0 0 0 3px #a4dfe86e,0 -1px 6px 2px #0727378f}
+:where(.zb-desktop--aqua) .zb-thumbnail img{border-radius:12px}
+:where(.zb-desktop--aqua) .zb-now-song, :where(.zb-desktop--aqua) .zb-now-artist{font-size:33px;color:white;letter-spacing:-.4px;font-weight:700;text-overflow:ellipsis;white-space:nowrap;border-radius:6px}
+:where(.zb-desktop--aqua) .zb-now-artist{font-size:29px;color:#c5e8f1;font-weight:540}
+:where(.zb-desktop--aqua) .zb-add{color:#aed6dc}
+:where(.zb-desktop--aqua) .zb-prev svg, :where(.zb-desktop--aqua) .zb-next svg{color:#f7fdff}
+:where(.zb-desktop--aqua) .zb-time--start, :where(.zb-desktop--aqua) .zb-time--end{font-size:27px;font-weight:520;line-height:36px;letter-spacing:-.7px;color:#dcf1fa}
+:where(.zb-desktop--aqua) input[type=range]{appearance:none;--size:25px;--h:12px;--fill:0%;--color:linear-gradient(to bottom,#fff5,transparent 36%,#1837001c 54%,#fff3);--groove:linear-gradient(#93ec31,#62cd0b);--offset:calc(var(--size)/2 - var(--size)*var(--fraction,0));touch-action:none}
+:where(.zb-desktop--aqua) input[type=range]::-webkit-slider-runnable-track{border-radius:10px;box-shadow:inset 0 1px 3px #bdefff42,0 0 9px #00304592;background:var(--color),linear-gradient(to right,#73da18 var(--fill),#d6f0ff60 var(--fill))}
+:where(.zb-desktop--aqua) input[type=range]::-webkit-slider-thumb{appearance:none;border-radius:50%;background:linear-gradient(180deg,#fff 20%,#daedf7 70%,#e4f5ff);box-shadow:inset 0 -1px 3px #ffffffad,0 2px 9px #0006;transform:translateX(calc(var(--fill) - 50% + var(--adjust,0px)))}
+:where(.zb-desktop--aqua) input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 10px #fff}
+:where(.zb-desktop--aqua) input.zb-volume{--size:21px;--h:10px}
+:where(.zb-desktop--aqua) .zb-bg-menu, :where(.zb-desktop--aqua) .zb-bg-error{border:1px solid #daf4ffb3;box-shadow:inset 0 1px 6px #cdf3ff70,0 14px 44px #052d4b7a;background:linear-gradient(142deg,#16739fd1,#043a61e0);backdrop-filter:blur(14px);border-radius:17px;font:500 15px/1.35 Figtree,sans-serif}
+:where(.zb-desktop--aqua) .zb-bg-menu strong{font-weight:720}
+:where(.zb-desktop--aqua) .zb-bg-menu button{font-size:15px;border-radius:6px}
+@keyframes zb-aqua-beat{0%{transform:scaleY(.28)}100%{transform:scaleY(1)}}
+:where(.zb-desktop--aqua) .zb-tracks .zb-track:hover .zb-row__save, :where(.zb-desktop--aqua) .zb-tracks .zb-track:focus-within .zb-row__save{opacity:1}
+:where(.zb-desktop--aqua) .zb-scrollbar.grabbing i{background:white;box-shadow:0 0 16px white}
+:where(.zb-desktop--aqua) .zb-collapse svg{transition:transform .15s}
+:where(.zb-desktop--aqua) .collapsed .zb-collapse svg{transform:rotate(90deg)}
+:where(.zb-desktop--aqua) .zb-artboard footer .active{color:#86f94f;filter:drop-shadow(0 0 8px #50ee52a0)}
+:where(.zb-desktop--aqua) .zb-artboard footer .active::after{content:"";background:currentColor;border-radius:50%}
+:where(.zb-desktop--aqua) .playing .current .zb-row__lead rect{animation:zb-aqua-beat .48s alternate infinite ease-in-out}
+:where(.zb-desktop--aqua) .playing .current .zb-row__lead rect:nth-child(2){animation-delay:-.25s;animation-duration:.38s}
+:where(.zb-desktop--aqua) .playing .current .zb-row__lead rect:nth-child(3){animation-delay:-.48s;animation-duration:.33s}
+:where(.zb-desktop--aqua) .playing .current .zb-row__lead rect:nth-child(4){animation-delay:-.1s;animation-duration:.4s}
+:where(.zb-desktop--aqua) .zb-toast, :where(.zb-desktop--aqua) .viewButton, :where(.zb-desktop--aqua) .zb-restore, :where(.zb-desktop--aqua) .zb-sheet{color:white;border:2px solid #d8fbff9e;
+  background:linear-gradient(140deg,#3584abd9,#003863e8 82%);
+  box-shadow:inset 0 2px 12px #b4eaff6b,inset 0 -4px 6px #1b567b77,0 15px 48px #00192963;
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);text-shadow:0 2px 8px #00234572}
+:where(.zb-desktop--aqua) .zb-toast{transform:translateX(-50%);border-radius:48px;opacity:0;transition:opacity .12s;text-align:center}
+:where(.zb-desktop--aqua) .zb-toast.show{opacity:1}
+:where(.zb-desktop--aqua) .zb-artboard.closed, :where(.zb-desktop--aqua) .zb-artboard.minimized{visibility:hidden}
+:where(.zb-desktop--aqua) .zb-restore{transform:translateX(-50%);border-radius:60px;font-size:18px;white-space:nowrap}
+:where(.zb-desktop--aqua) .zb-artboard.maximized .zb-maximize svg{transform:scale(.73) translate(12%,-10%);filter:drop-shadow(-7px 7px 0 #d6e9f9)}
+:where(.zb-desktop--aqua) .zb-view{
+  scrollbar-color:#e3faffab #acd1fa24;border-radius:31px;overscroll-behavior:contain;
+  text-shadow:0 2px 6px #01305788;background:linear-gradient(150deg,#0a558131,#03253652)}
+:where(.zb-desktop--aqua) .viewHead, :where(.zb-desktop--aqua) .mediaCard, :where(.zb-desktop--aqua) .resultRow, :where(.zb-desktop--aqua) .emptyView{border-radius:30px;border:2px solid #e7f9ff4d;
+  box-shadow:inset 0 1px 8px #d8f8ff32,0 8px 16px #02456725;
+  background:linear-gradient(155deg,#e4f9ff26,#00274817 36%),#032c5387}
+:where(.zb-desktop--aqua) .heroArt{border-radius:22px}
+:where(.zb-desktop--aqua) .heroArt>img{object-fit:cover;border-radius:22px;box-shadow:0 4px 22px #00224266}
+:where(.zb-desktop--aqua) .zb-view h1{font:760 70px/1.1 Inter,sans-serif;letter-spacing:-2px;transform:none;white-space:normal}
+:where(.zb-desktop--aqua) .zb-view p{color:#dcf6ff}
+:where(.zb-desktop--aqua) .viewButton, :where(.zb-desktop--aqua) .zb-sheet .popActions button{border-radius:55px;font-weight:680}
+:where(.zb-desktop--aqua) .viewButton.mainAction, :where(.zb-desktop--aqua) .zb-sheet .popActions .mainAction{background:linear-gradient(#c8ff98,#73ec4b 62%,#8beb57);color:#063618;text-shadow:none;border:2px solid #d4ffba60}
+:where(.zb-desktop--aqua) .mediaCard img{border-radius:14px;object-fit:cover;box-shadow:0 4px 12px #00264366}
+:where(.zb-desktop--aqua) .mediaCard strong, :where(.zb-desktop--aqua) .mediaCard small{white-space:nowrap;text-overflow:ellipsis}
+:where(.zb-desktop--aqua) .mediaCard strong{font-size:31px}
+:where(.zb-desktop--aqua) .mediaCard small{color:#d2ebf4;font-size:24px}
+:where(.zb-desktop--aqua) .resultRow{border-radius:19px}
+:where(.zb-desktop--aqua) .resultRow.current{background:linear-gradient(#b6eaff80,#2f9cd67d 50%),#004472ae;border-color:#c9f0ff8e}
+:where(.zb-desktop--aqua) .resultRow button{border-radius:18px}
+:where(.zb-desktop--aqua) .resultRow .zb-row__play img{border-radius:9px;object-fit:cover}
+:where(.zb-desktop--aqua) .resultRow .zb-row__play .zb-row__lead{text-align:center;place-items:center}
+:where(.zb-desktop--aqua) .resultRow .zb-row__title{text-overflow:ellipsis;white-space:nowrap}
+:where(.zb-desktop--aqua) .resultRow .zb-row__sub{font-size:24px;color:#dff4ff}
+:where(.zb-desktop--aqua) .resultRow .zb-row__more, :where(.zb-desktop--aqua) .resultRow .zb-row__save{border-radius:50%}
+:where(.zb-desktop--aqua) .emptyView{text-align:center}
+:where(.zb-desktop--aqua) .mediaCard:hover, :where(.zb-desktop--aqua) .viewButton:hover{background-color:#3477a5c4}
+:where(.zb-desktop--aqua) .resultRow .zb-row__sub:hover, :where(.zb-desktop--aqua) .zb-track .zb-row__sub:hover, :where(.zb-desktop--aqua) .zb-now-artist:hover, :where(.zb-desktop--aqua) .zb-now-song:hover, :where(.zb-desktop--aqua) .zb-artist:hover{text-decoration:underline}
+:where(.zb-desktop--aqua) .zb-scrim{background:#00193568}
+:where(.zb-desktop--aqua) .zb-sheet{border-radius:29px;overscroll-behavior:contain;scrollbar-color:#d6f4ff97 transparent}
+:where(.zb-desktop--aqua) .zb-sheet .popTitle{color:#d3effc;font-size:24px}
+:where(.zb-desktop--aqua) .zb-sheet[role=menu] button{border-radius:15px}
+:where(.zb-desktop--aqua) .zb-sheet button:hover{background-color:#ccf9ff26}
+:where(.zb-desktop--aqua) .zb-sheet [aria-checked=true]::after{content:"✓";color:#a9ff77}
+:where(.zb-desktop--aqua) .zb-sheet[role=dialog]{transform:translate(-50%,-50%)}
+:where(.zb-desktop--aqua) .zb-sheet h2{font-size:50px;letter-spacing:-1.35px}
+:where(.zb-desktop--aqua) .zb-sheet label{color:#d3effc;font-size:25px}
+:where(.zb-desktop--aqua) .zb-sheet input{font-size:36px;background:#062f4d6e;border:2px solid #eeffff7d;border-radius:18px;cursor:text}
+:where(.zb-desktop--aqua) .zb-sheet.lightbox img{border-radius:18px}
+:where(.zb-desktop--aqua) .zb-sheet.lightbox button{border-radius:50%;font-size:46px;background:#062844ae}

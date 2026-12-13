@@ -1,0 +1,201 @@
+/* Zestier Breeze · aqua
+ * Clear, cyan "aero" glass with bright rims, for media apps. Every default below is the value used by
+ * the best-scoring Spotify-style page (GPT-6.3 Astra, winners/spotify), see docs/tokens/aqua.md.
+ * Lengths are CSS px at --zb-scale 1 (half the winner's 2368 x 1750 stage) times --zb-u.
+ * Engine values without a unit are in design units (two per CSS px at --zb-scale 1) or are
+ * strengths and colours in the engine's own scale (0..1, or 0..255 for the bar).
+ * Load after zestier-breeze.css. Use on any element with data-zb-style="aqua".
+ */
+@property --zb-aqua-cover-radius{syntax:'<length>';inherits:true;initial-value:0px}
+
+[data-zb-style="aqua"]{
+  /* top-level knobs */
+  --zb-radius:calc(22 * var(--zb-u));          /* panes; other radii follow it */
+  --zb-blur:calc(8 * var(--zb-u));             /* the sidebar's top frost; every glass blur follows it */
+  --zb-refraction:1;
+  --zb-accent:color(srgb .354 .845 .12);       /* the green lens */
+  --zb-tint:transparent;
+
+  /* shared material */
+  --zb-aqua-shadow:color(srgb .06 .22 .32);
+  --zb-aqua-gloss:color(srgb .97 1 1);
+  --zb-aqua-adaptive-shade:color(srgb .05 .189 .275);   /* readability mode over bright backgrounds */
+
+  /* window frame (.zb-window) */
+  --zb-aqua-window-rim:.58;
+  --zb-aqua-window-haze:.081;
+  --zb-aqua-window-line:.06;
+  --zb-aqua-window-fade:5;
+
+  /* panes (.zb-panel); .zb-panel--frosted overrides */
+  --zb-aqua-panel-frost:0 0;                  /* blur at the top and lower down */
+  --zb-aqua-panel-tint:color(srgb .1 .67 .95);
+  --zb-aqua-panel-tint-amount:.012 .04;       /* at the top, added toward the bottom */
+  --zb-aqua-panel-side-gloss:.036;
+  --zb-aqua-panel-edge-gloss:.029 7;          /* strength, width */
+  --zb-aqua-panel-warm:0 0 0;                 /* warm light under the top edge */
+  --zb-aqua-panel-top-gloss:.31;
+  --zb-aqua-panel-top-dim:.74;                /* how much the top rim is dimmed */
+  --zb-aqua-panel-side-gain:.22;              /* side rim brightness change */
+  --zb-aqua-panel-side-light:.012 .038 .06;
+  --zb-aqua-panel-rim:.462;
+  --zb-aqua-panel-inner-line:.19 0;           /* top, bottom */
+  --zb-aqua-panel-lower-rim:0;
+  --zb-aqua-panel-side-rim:.19 2.8 1.37;      /* strength, depth, width */
+  --zb-aqua-panel-side-light-low:0 0 0;
+  --zb-aqua-panel-base-line:0 0 0;
+  --zb-aqua-panel-base-band:0 0 0;
+  --zb-aqua-panel-south-light:-.018 .042 .057;
+  --zb-aqua-panel-south-gloss:.145;
+  --zb-aqua-panel-south-shade:.082;
+
+  /* capsules (.zb-pill); .zb-pill--bright, .zb-search and the selected .zb-nav-item override */
+  --zb-aqua-pill-shadow:.089;
+  --zb-aqua-pill-blur:5;
+  --zb-aqua-pill-tint:color(srgb .055 .67 .99);
+  --zb-aqua-pill-tint-amount:.299;
+  --zb-aqua-pill-rim:.067;
+  --zb-aqua-pill-sheen:.222 .075 .39 .20 1.08 .30 .045 12 0 0 .86 .17;
+  --zb-aqua-pill-sheen-lift:0;
+  --zb-aqua-pill-lift:0 0 0;
+  --zb-aqua-pill-ramp:0 0 0;
+  --zb-aqua-pill-topline:0;
+  --zb-aqua-pill-glow:0;
+
+  /* recessed areas (.zb-well); .zb-well--deep overrides */
+  --zb-aqua-well-clear:.26;
+  --zb-aqua-well-tint:color(srgb .12 .51 .57);
+  --zb-aqua-well-tint-amount:.063 .143;
+  --zb-aqua-well-shade:.039;
+
+  /* selected row */
+  --zb-aqua-row-clear:.252;
+  --zb-aqua-row-tint:color(srgb .008 .29 .587);
+  --zb-aqua-row-tint-amount:.219;
+
+  /* framed cover (.zb-cover) */
+  --zb-aqua-cover-shadow:.149;
+  --zb-aqua-cover-tint:color(srgb .12 .31 .42);
+  --zb-aqua-cover-tint-amount:.25;
+  --zb-aqua-cover-rim-tint:color(srgb .039 .4 .683);
+  --zb-aqua-cover-rim-tint-amount:.68;
+  --zb-aqua-cover-refraction:10;
+  --zb-aqua-cover-bezel:8.4 9.5 10.1 11.7;      /* glass frame past the artwork: top right bottom left */
+  --zb-aqua-cover-radius:calc(var(--zb-radius) * 13 / 22);
+
+  /* round lenses (.zb-icon-button--lens, --primary uses --zb-accent) */
+  --zb-aqua-lens-shadow:.087;
+  --zb-aqua-lens-tint:color(srgb .11 .51 .75);
+  --zb-aqua-lens-tint-amount:.35;
+
+  /* bottom bar (.zb-bar), in 0..255 code values */
+  --zb-aqua-bar-inset:4.89 10.03 8.89 7.79;   /* inner glass: top right bottom left */
+  --zb-aqua-bar-inner-radius:36.73;
+  --zb-aqua-bar-shadow:.154 .552;             /* cast shadow near the top, lower down */
+  --zb-aqua-bar-band:.186 .071 .033;          /* dark band above the bar */
+  --zb-aqua-bar-transmission:.183 .209 .159 .125 .123 .148;   /* top rgb, bottom rgb */
+  --zb-aqua-bar-crosstalk:.047 0 .036 .003 0 .071;            /* green light into each channel, top, bottom */
+  --zb-aqua-bar-glint:18 20 14;
+  /* depth light: base rgb, change toward the middle, change toward the right */
+  --zb-aqua-bar-depth-tint:6 83 86 -21 -30 -27 14 8.5 25;
+  --zb-aqua-bar-depth-sky:74 69 63 14 5 29 -22 -8 -30;
+  --zb-aqua-bar-depth-shade:-13 -21 -13 29 39 23 -11 -8 4;
+  --zb-aqua-bar-depth-bounce:2 28 52 6 20 19 34 33 34;
+  --zb-aqua-bar-crown:34 126 115 69 139 153 26 120 175;      /* top rim: ends, middle, right */
+  --zb-aqua-bar-sole:5 85 107 9 86 123;                      /* bottom rim: left, right */
+  --zb-aqua-bar-shell:8 104 112 10 92 141;                   /* end caps: left, right */
+}
+
+/* ---- variants ---------------------------------------------------------------------------- */
+[data-zb-style="aqua"] .zb-panel--frosted{
+  --zb-aqua-panel-frost:16 4.8;
+  --zb-aqua-panel-tint:color(srgb .25 .61 .76);
+  --zb-aqua-panel-tint-amount:.04 .09;
+  --zb-aqua-panel-side-gloss:.07;
+  --zb-aqua-panel-edge-gloss:.024 11;
+  --zb-aqua-panel-warm:.1 .049 .019;
+  --zb-aqua-panel-top-gloss:.38;
+  --zb-aqua-panel-top-dim:0;
+  --zb-aqua-panel-side-gain:-.32;
+  --zb-aqua-panel-side-light:0 0 0;
+  --zb-aqua-panel-rim:.556;
+  --zb-aqua-panel-inner-line:.42 .08;
+  --zb-aqua-panel-lower-rim:.395;
+  --zb-aqua-panel-side-rim:.234 1.18 1.15;
+  --zb-aqua-panel-side-light-low:-.042 .035 .114;
+  --zb-aqua-panel-base-line:.155 .151 .24;
+  --zb-aqua-panel-base-band:.012 .006 .022;
+  --zb-aqua-panel-south-light:0 0 0;
+  --zb-aqua-panel-south-gloss:0;
+  --zb-aqua-panel-south-shade:0;
+}
+[data-zb-style="aqua"] :is(.zb-pill--bright,.zb-search){
+  --zb-aqua-pill-sheen-lift:.046;
+  --zb-aqua-pill-lift:.001 .007 .004;
+  --zb-aqua-pill-ramp:.042 .046 .03;
+}
+[data-zb-style="aqua"] .zb-search{--zb-aqua-pill-rim:.112}
+[data-zb-style="aqua"] .zb-nav-item[aria-current=page]{
+  --zb-aqua-pill-shadow:.086;
+  --zb-aqua-pill-blur:21;
+  --zb-aqua-pill-tint:color(srgb .074 .42 .65);
+  --zb-aqua-pill-tint-amount:.38;
+  --zb-aqua-pill-sheen:.50 .02 .38 .072 1 .25 .06 14 .038 .045 .86 .17;
+  --zb-aqua-pill-lift:.013 .025 .041;
+  --zb-aqua-pill-ramp:0 0 0;
+  --zb-aqua-pill-sheen-lift:0;
+  --zb-aqua-pill-topline:.106;
+  --zb-aqua-pill-glow:.18;
+}
+[data-zb-style="aqua"] .zb-well--deep{--zb-aqua-well-clear:.062}
+[data-zb-style="aqua"] .zb-icon-button--primary{--zb-aqua-lens-shadow:.227}
+
+/* ---- surfaces: corner radii the engine reads ------------------------------------------------ */
+[data-zb-style="aqua"] .zb-panel{border-radius:var(--zb-radius)}
+[data-zb-style="aqua"] .zb-window{border-radius:calc(var(--zb-radius) / 2)}
+[data-zb-style="aqua"] .zb-well{border-radius:calc(var(--zb-radius) * 15 / 22)}
+[data-zb-style="aqua"] .zb-well--deep{border-radius:calc(var(--zb-radius) * 13 / 22)}
+[data-zb-style="aqua"] .zb-bar{border-radius:calc(var(--zb-radius) * 21.835 / 22)}
+[data-zb-style="aqua"] .zb-scrollbar{border-radius:calc(5.5 * var(--zb-u))}
+/* A collapsed well keeps its heading but loses its glass. */
+[data-zb-style="aqua"] .zb-well--collapsed{visibility:hidden}
+[data-zb-style="aqua"] .zb-well--collapsed>*{visibility:visible}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../fonts/inter/inter-latin-wght-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Figtree;font-weight:100 900;src:url(../fonts/figtree/figtree-latin-wght-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Albert;font-weight:100 900;src:url(../fonts/albert-sans/albert-sans-latin-wght-normal.woff2) format('woff2');font-display:block}
+
+/* CSS material when no engine is mounted */
+[data-zb-style="aqua"]:not([data-zb-engine=active]) :is(.zb-panel,.zb-bar,.zb-well,.zb-pill,.zb-search,.zb-nav-item[aria-current=page],.zb-icon-button--lens,.zb-icon-button--primary,.zb-icon-button--disc) {
+  background:linear-gradient(to bottom,#ffffff45,transparent 16%),linear-gradient(145deg,#0c75c3aa,#00346791),var(--zb-tint);
+  box-shadow:inset 0 0 0 1px #ffffffa6,inset 0 0 12px #e0ffff42,0 4px 12px #00234d42;
+  backdrop-filter:blur(var(--zb-blur)) saturate(1.25);
+}
+[data-zb-style="aqua"]:not([data-zb-engine=active]) .zb-icon-button--primary {background:linear-gradient(#ffffff88,transparent 55%),var(--zb-accent)}
+[data-zb-style="aqua"]:not([data-zb-engine=active]) .zb-icon-button--disc {background:linear-gradient(white,#c5e8f3)}
+[data-zb-style="aqua"]:not([data-zb-engine=active]) .zb-row[aria-current=true] {background:#0066b766}
+
+/* Library components */
+[data-zb-style="aqua"].zb-stage {font:550 calc(16 * var(--zb-u))/1.3 Figtree,sans-serif;color:white;text-shadow:0 1px 4px #003565bb}
+.zb-library {display:grid;gap:.75em;grid-template-columns:auto auto}
+.zb-library .zb-sidebar {width:11.6em}
+.zb-library .zb-main {width:28em;padding:1.35em}
+.zb-library .zb-cover {width:7.1em;height:7.1em;object-fit:cover;border-radius:calc(.41 * var(--zb-radius));box-shadow:0 3px 9px #00244866}
+.zb-library .zb-title {font:780 2em/1.12 Inter,sans-serif;letter-spacing:-.05em;margin:.15em 0}
+.zb-library .zb-meta {font-weight:590;font-size:.9em}
+.zb-library .zb-cluster {gap:1em;flex-wrap:nowrap}
+.zb-library .zb-list {margin-top:1.12em;height:11.8em;overflow:auto;scrollbar-width:none}
+.zb-library .zb-row {display:flex;align-items:center;gap:1em;width:100%;padding:.76em .85em;text-shadow:inherit;font-weight:650;border-radius:.65em}
+.zb-library .zb-row__trail {margin-left:auto;font-variant-numeric:tabular-nums;font-size:.9em}
+.zb-library .zb-row[aria-current] .zb-row__lead {color:var(--zb-accent);text-shadow:0 1px 3px #032d46}
+.zb-library .zb-row:hover {background:#ffffff24}
+.zb-library .zb-bar {grid-column:1/-1;display:flex;align-items:center;padding:.85em 1.45em;gap:.72em}
+.zb-library .zb-bar .zb-meta {margin-right:auto}
+.zb-library .zb-icon-button {height:2.12em;width:2.12em;padding:.48em;border-radius:50%}
+.zb-library .zb-icon-button--primary {width:2.8em;height:2.8em;padding:.9em}
+.zb-library .zb-icon-button--disc {width:2.4em;height:2.4em;padding:.7em}
+.zb-library .zb-icon-button:hover {background:#ffffff2e}
+.zb-library .zb-pill {position:relative;padding:.7em .8em;border-radius:2em;display:flex;align-items:center;gap:.6em;font-weight:660}
+.zb-library .zb-sidebar .zb-list {margin:.42em 0;height:auto}
+.zb-library .zb-sidebar .zb-row {padding:.55em .4em;font-size:.94em;gap:.65em}
+.zb-library .zb-sidebar img {width:2.5em;border-radius:.4em}
+@container (max-width:550px) { .zb-library {grid-template-columns:auto} }

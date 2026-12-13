@@ -1,0 +1,65 @@
+/* Zestier Breeze · core
+ * Shared by every style. Load this first, then one or more style sheets from styles/.
+ *
+ *   <link rel="stylesheet" href="zestier-breeze.css">
+ *   <link rel="stylesheet" href="styles/dusk.css">
+ *   <main class="zb-app" data-zb-style="dusk"> ... </main>
+ *
+ * Top-level knobs (set them on the element that carries data-zb-style):
+ *   --zb-scale       size of everything in the style (1 = the reference mockup)
+ *   --zb-radius      corner radius of panels and cards
+ *   --zb-blur        how much the glass blurs what is behind it
+ *   --zb-refraction  how strongly the glass edge bends the background (0 = flat)
+ *   --zb-accent      accent colour (the glass engines turn their highlights to its hue)
+ *   --zb-tint        colour mixed into the glass (alpha = amount)
+ * Each style's own values are --zb-<style>-<name>; see the style sheet and docs.
+ */
+@property --zb-scale{syntax:'<number>';inherits:true;initial-value:1}
+@property --zb-u{syntax:'<length>';inherits:true;initial-value:1px}
+@property --zb-radius{syntax:'<length>';inherits:true;initial-value:0px}
+@property --zb-blur{syntax:'<length>';inherits:true;initial-value:0px}
+@property --zb-refraction{syntax:'<number>';inherits:true;initial-value:1}
+@property --zb-accent{syntax:'<color>';inherits:true;initial-value:#31e2f1}
+@property --zb-tint{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --zb-value{syntax:'<number>';inherits:false;initial-value:0}
+
+/* One CSS px at the current scale. Every length in a style is a multiple of it. */
+:where(*){--zb-u:calc(var(--zb-scale) * 1px)}
+
+:where([data-zb-style],[data-zb-style] *,[data-zb-style] ::before,[data-zb-style] ::after){box-sizing:border-box}
+
+/* The engine canvas sits behind the content of its root. */
+:where(.zb-app,[data-zb-engine]){isolation:isolate}
+.zb-engine{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
+
+/* Controls start from nothing; styles give them their look. */
+:where(.zb-button,.zb-icon-button,.zb-row,.zb-cue,.zb-tab,.zb-nav-item,.zb-pill){
+  font:inherit;line-height:inherit;letter-spacing:inherit;appearance:none;padding:0;margin:0;background:none;border:0;
+  color:inherit;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where(.zb-list,.zb-lyrics,.zb-nav,.zb-tabs){margin:0;padding:0;list-style:none}
+
+/* Layout helpers */
+:where(.zb-stack){display:flex;flex-direction:column;gap:var(--zb-gap,calc(12 * var(--zb-u)))}
+:where(.zb-cluster){display:flex;flex-wrap:wrap;align-items:center;gap:var(--zb-gap,calc(8 * var(--zb-u)))}
+:where(.zb-panel,.zb-card,.zb-cover,.zb-well,.zb-transport,.zb-progress){position:relative}
+:where(.zb-icon){display:inline-block;width:1em;height:1em;flex:none}
+:where(.zb-visually-hidden){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:where([hidden]){display:none !important}
+
+@media (prefers-reduced-motion:reduce){:where([data-zb-style] *){scroll-behavior:auto}}
+
+/* A containing block for a centered composition. The child defines its own dimensions. */
+.zb-stage {
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  container-type:inline-size; overflow:hidden; background-size:cover; background-position:center;
+}
+.zb-stage > .zb-engine { grid-area:1 / 1 }
+.zb-stage :is(button,input) { touch-action:manipulation }
+.zb-stage :focus-visible { outline:2px solid currentColor; outline-offset:2px }
+.zb-stage :is(button,input):disabled { cursor:default; opacity:.55 }
+.zb-stage .zb-icon { width:1.22em; height:1.22em; vertical-align:middle }
+.zb-stage .zb-icon-button svg:not(.zb-icon) { width:100%; height:100%; display:block }
+.zb-stage .zb-sidebar { display:flex; flex-direction:column; gap:.42em; padding:1em .72em }
+.zb-stage .zb-nav-item { position:relative; display:flex; gap:.75em; align-items:center; padding:.72em .88em; font-weight:650; border-radius:2em }
+.zb-stage .zb-nav-item:hover { background:#ffffff2b }
+@container (max-width: 550px) { .zb-stage .zb-sidebar {display:none} }

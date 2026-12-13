@@ -1,0 +1,23 @@
+/* Neutral controls for a workbench around a glass preview. The rules apply only
+ * to the marked controls. A nested glass app keeps its own component styles. */
+.zb-workbench{
+  --zb-ui-ink:var(--ink,#141e31);
+  --zb-ui-muted:var(--text,#47566c);
+  --zb-ui-accent:var(--blue,#195cdc);
+  --zb-ui-selected:var(--wash,#eaf2ff);
+  --zb-ui-track:var(--track,#dfe6ef);
+  --zb-ui-hover:var(--subtle,#f8f9fc);
+}
+.zb-workbench .zb-tabs{display:flex;align-items:center;gap:3px}
+.zb-workbench .zb-nav .zb-nav-item{display:flex;align-items:center;gap:12px;padding:9px 12px;margin:2px 0;border-radius:8px;color:var(--zb-ui-muted);font-size:14px;font-weight:490}
+.zb-workbench .zb-nav .zb-nav-item:hover{background:var(--zb-ui-hover);color:var(--zb-ui-accent)}
+.zb-workbench .zb-nav .zb-nav-item[aria-current]{background:var(--zb-ui-selected);color:var(--zb-ui-accent);font-weight:610}
+.zb-workbench .zb-tab{padding:8px 13px;font-size:14px;font-weight:550;color:var(--zb-ui-muted);border-radius:7px;display:flex;gap:8px;align-items:center;line-height:1.4}
+.zb-workbench .zb-tab:hover{background:var(--zb-ui-hover)}
+.zb-workbench .zb-tab[aria-pressed=true]{color:var(--zb-ui-accent);background:var(--zb-ui-selected);font-weight:625}
+.zb-workbench .zb-slider{width:100%;appearance:none;height:18px;margin:0;background:linear-gradient(to right,var(--zb-ui-accent) var(--zb-fill,50%),var(--zb-ui-track) var(--zb-fill,50%)) center/100% 4px no-repeat;accent-color:var(--zb-ui-accent)}
+.zb-workbench .zb-slider::-webkit-slider-thumb{appearance:none;background:white;border:2px solid var(--zb-ui-accent);height:15px;width:15px;border-radius:50%;box-shadow:0 1px 3px #07367533}
+.zb-workbench .zb-switch{appearance:none;margin:0;width:34px;height:20px;border-radius:20px;background:var(--zb-ui-track);padding:3px}
+.zb-workbench .zb-switch:checked{background:var(--zb-ui-accent)}
+.zb-workbench .zb-switch:before{content:"";display:block;border-radius:50%;background:white;width:14px;height:14px;box-shadow:0 1px 3px #16334733}
+.zb-workbench .zb-switch:checked:before{transform:translateX(14px)}

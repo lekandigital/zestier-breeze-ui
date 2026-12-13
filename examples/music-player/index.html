@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music player · Zestier Breeze dusk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../package/zestier-breeze.css">
+<link rel="stylesheet" href="../../package/styles/dusk.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="scene/fit.css" id="scene-fit">
+</head>
+<body>
+<main class="zb-app player" data-zb-style="dusk" aria-label="Music player" aria-keyshortcuts="B">
+ <div class="artboard">
+  <section class="zb-panel now-playing" aria-label="Now playing">
+   <div class="zb-cover sleeve"><img src="assets/album-cover.png" alt="Album cover" decoding="sync"></div>
+   <h1 class="zb-title" id="title" aria-live="polite"></h1>
+   <div class="zb-meta"><span>Oklou</span><span class="zb-meta__sep">•</span><span class="album">choke enough</span></div>
+   <div class="zb-well tracks-well">
+    <section class="zb-list tracks" id="tracks" aria-label="Tracks"></section>
+   </div>
+   <span class="zb-time zb-time--strong elapsed" id="elapsed"></span>
+   <div class="zb-progress seek" id="seek" role="slider" aria-label="Playback position" aria-valuemin="0" tabindex="0"></div>
+   <span class="zb-time zb-time--muted duration" id="duration"></span>
+   <div class="zb-transport" role="group" aria-label="Playback controls">
+    <button class="zb-icon-button" data-zb-icon="shuffle" aria-label="Shuffle" aria-pressed="true"></button>
+    <button class="zb-icon-button" data-zb-icon="previous" aria-label="Previous track"></button>
+    <button class="zb-icon-button" data-zb-icon="play" aria-label="Play" aria-pressed="true"></button>
+    <button class="zb-icon-button" data-zb-icon="next" aria-label="Next track"></button>
+    <button class="zb-icon-button" data-zb-icon="repeat" aria-label="Repeat current track" aria-pressed="false"></button>
+   </div>
+   <button class="zb-icon-button zb-icon-button--lens" data-zb-icon="mic" aria-label="Show lyrics" aria-controls="lyrics-pane" aria-pressed="true"></button>
+  </section>
+  <section class="zb-panel zb-panel--rear lyrics-pane" id="lyrics-pane" aria-label="Lyrics">
+   <div class="zb-well lyrics-well">
+    <section class="zb-lyrics lyrics" id="lyrics" aria-label="Lyrics"></section>
+   </div>
+  </section>
+ </div>
+</main>
+<dialog class="zb-sheet bg-menu" data-zb-style="dusk" id="background-menu" aria-labelledby="bg-heading">
+ <h2 id="bg-heading">Background</h2>
+ <button data-bg="original"><span class="swatch original"></span>Original wallpaper</button>
+ <button data-bg="white"><span class="swatch white"></span>White</button>
+ <button data-bg="black"><span class="swatch black"></span>Black</button>
+ <button data-bg="color"><span class="swatch color"></span>Spectrum</button>
+ <hr>
+ <button id="choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 9v8m-4-4h8"/></svg>Choose image or video…</button>
+</dialog>
+<input hidden type="file" id="file" accept="image/*,video/*">
+<div class="zb-toast notice" data-zb-style="dusk" id="notice" role="status" hidden></div>
+<script src="../../package/engines/dusk/dusk.js"></script>
+<script src="scene/scene.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

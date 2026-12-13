@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zestier Breeze UI · Design system</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="../package/zestier-breeze.css">
+  <link rel="stylesheet" href="../package/styles/dusk.css">
+  <link rel="stylesheet" href="../package/styles/meadow.css">
+  <link rel="stylesheet" href="../package/styles/aqua.css">
+  <link rel="stylesheet" href="../package/styles/workbench.css">
+  <link rel="stylesheet" href="docs.css">
+  <script type="module" src="docs.js"></script>
+</head>
+<body class="zb-workbench">
+<header class="top">
+  <button class="tool mobile" id="menu" aria-label="Navigation" aria-controls="rail" aria-expanded="false" data-i="menu"></button>
+  <a href="#playground" class="brand"><img src="mark.svg" alt="" width="38" height="38">Zestier Breeze <span>UI</span></a>
+  <nav aria-label="Primary"><a href="#playground">Documentation</a><a href="#examples">Examples</a></nav>
+  <button id="find" class="tool" aria-label="Search docs"><i data-i="search"></i><span>Search docs</span><kbd>⌘ K</kbd></button>
+  <a id="git" class="tool" data-i="github" href="https://github.com/lekandigital/zestier-breeze-ui" aria-label="GitHub repository" title="GitHub repository"></a>
+  <button class="tool" id="theme" aria-label="Toggle color scheme" title="Toggle color scheme"></button>
+</header>
+<div class="shell">
+  <aside id="rail"><nav class="zb-nav" aria-label="Documentation"></nav></aside>
+  <main id="content">
+    <section id="playground">
+      <h1>Style playground</h1>
+      <p class="intro">Try the three glass styles, adjust their design tokens, and copy the code.</p>
+      <div class="studio">
+        <div class="toolbar">
+          <div id="styles" class="zb-tabs" role="group" aria-label="Glass style">
+            <button class="zb-tab" data-style="dusk"><i></i>Dusk</button>
+            <button class="zb-tab" data-style="meadow"><i></i>Meadow</button>
+            <button class="zb-tab" data-style="aqua"><i></i>Aqua</button>
+          </div>
+          <label class="tool" id="wall"><i data-i="image"></i><span>Background</span><i data-i="down"></i><select id="background" aria-label="Background">
+            <option value="default">Original</option><option value="dusk">Peaks</option><option value="meadow">Meadow</option><option value="aqua">Blue sky</option><option value="grid">Optical grid</option>
+          </select></label>
+          <button id="expand" class="tool" aria-label="Expand preview" title="Expand preview" data-i="expand"></button>
+        </div>
+        <div id="preview"></div>
+        <form id="inspector" class="zb-stack">
+          <div class="inspector-head"><i data-i="tune"></i>Controls<button type="reset" class="tool"><i data-i="reset"></i>Reset</button></div>
+          <div id="ranges"></div>
+          <label class="choice">Accent<span><input aria-label="Accent" type="color" name="accent"><output></output></span></label>
+          <label class="choice">Tint<select name="tint"><option value="transparent">None</option><option value="rgb(255 149 60 / .31)">Amber</option><option value="rgb(75 210 255 / .34)">Ice</option><option value="rgb(154 90 244 / .32)">Violet</option><option value="rgb(26 233 145 / .28)">Mint</option></select></label>
+          <label class="choice">Glass engine<input class="zb-switch" type="checkbox" role="switch" name="engine" checked></label>
+          <small id="status" role="status"></small>
+        </form>
+      </div>
+      <div id="source" class="codebox">
+        <div class="toolbar"><div class="zb-tabs" role="group" aria-label="Source code"><button class="zb-tab" data-code="HTML">HTML</button><button class="zb-tab" data-code="CSS">CSS</button><button class="zb-tab" data-code="JavaScript">JavaScript</button></div>
+        <button class="tool copy" type="button"><i data-i="copy"></i><span>Copy code</span></button></div>
+        <pre tabindex="0"><code></code></pre>
+      </div>
+    </section>
+    <div id="manual"></div>
+    <footer class="bottom">Zestier Breeze UI <a href="#playground">Back to top ↑</a></footer>
+  </main>
+</div>
+<dialog id="search"><label><i data-i="search"></i><input type="search" placeholder="Search components, tokens, and guides…" aria-label="Search documentation" autofocus><button class="tool" data-i="close" aria-label="Close search"></button></label><nav class="zb-nav"></nav></dialog>
+</body>
+</html>

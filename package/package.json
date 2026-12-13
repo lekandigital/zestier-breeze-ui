@@ -1,0 +1,10 @@
+{
+  "name": "zestier-breeze-ui",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Glass surfaces, controls and optional rendering engines for Dusk, Meadow and Aqua",
+  "style": "zestier-breeze.css",
+  "files": ["zestier-breeze.css", "styles", "engines", "icons", "fonts"],
+  "sideEffects": ["*.css","**/*.css","engines/**/*"]
+}

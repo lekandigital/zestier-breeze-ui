@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Aero · Zestier Breeze meadow</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../package/zestier-breeze.css">
+<link rel="stylesheet" href="../../package/styles/meadow.css">
+<link rel="stylesheet" href="./layout.css">
+</head>
+<body>
+<main class="zb-app" aria-label="Aero" data-zb-style="meadow">
+  <img class="zb-backdrop" src="scene/aero-bg.png" alt="" aria-hidden="true">
+  <div id="art">
+    <!-- Glass surfaces (decorative); the controls below sit on them. -->
+    <div class="zb-main zb-panel zb-panel--clear" id="g-frame" aria-hidden="true"></div>
+    <div class="zb-sidebar zb-panel" id="g-nav" aria-hidden="true"></div>
+    <div class="zb-panel" id="g-account" aria-hidden="true"></div>
+    <div class="zb-card" id="g-composer" aria-hidden="true"></div>
+    <div class="zb-card zb-card--list" id="g-feed" aria-hidden="true"></div>
+    <div class="zb-aside zb-card zb-card--tinted" id="g-side" aria-hidden="true"></div>
+    <div class="zb-card zb-card--clear" id="g-lower" aria-hidden="true"></div>
+    <div class="zb-well" id="g-square" aria-hidden="true"></div>
+    <div class="zb-avatar" id="g-profile" aria-hidden="true"></div>
+    <span class="zb-bubble" id="g-b0" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b1" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b2" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b3" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b4" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b5" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b6" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b7" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b8" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b9" aria-hidden="true"></span>
+    <span class="zb-bubble" id="g-b10" aria-hidden="true"></span>
+    <nav aria-label="Main"></nav>
+    <form role="search" id="search" class="zb-search">
+      <button aria-label="Submit search" type="submit"><svg class="zb-icon zb-scene-drawn" aria-hidden="true"><use href="../../package/icons/meadow.svg#search"/></svg></button>
+      <input type="search" aria-label="Search posts" autocomplete="off" spellcheck="false">
+    </form>
+    <section id="feed" class="zb-list" aria-label="Feed" tabindex="0"></section>
+    <aside aria-label="Discover"></aside>
+  </div>
+  <input type="file" accept="image/*,video/*" id="file" aria-label="Choose background image or video" hidden>
+  <div id="notice" class="zb-toast" role="status"></div>
+</main>
+<script type="module" src="./main.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+/* Music player example · layout only (where things sit and how big they are).
+ * The look comes from the package: zestier-breeze.css + styles/dusk.css.
+ * Sizes are CSS px at --zb-scale 1 (the 1920 x 1080 reference); app.js fits --zb-scale to the window. */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0b1b22;color:white;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+body{cursor:none;font:16px system-ui,sans-serif}
+body.moved{cursor:default}
+.player :is(.zb-row,.zb-cue,.zb-icon-button,.zb-progress){cursor:inherit}
+.moved .player :is(.zb-row,.zb-cue,.zb-icon-button,.zb-progress){cursor:pointer}
+
+.player{position:fixed;inset:0}
+.artboard{position:absolute;left:0;top:0;transform-origin:0 0;width:calc(1920 * var(--zb-u));height:calc(1080 * var(--zb-u));pointer-events:none}
+.player :is(.zb-panel,.zb-well,.zb-cover,.zb-list,.zb-lyrics,.zb-title,.zb-meta,.zb-time,.zb-progress,.zb-transport,.zb-icon-button--lens){position:absolute}
+.player :is(.zb-title,.zb-meta,.zb-time,.zb-list,.zb-lyrics){z-index:1}
+
+/* Now playing */
+.now-playing{left:calc(360 * var(--zb-u));top:calc(160.5 * var(--zb-u));width:calc(838.5 * var(--zb-u));height:calc(783.875 * var(--zb-u))}
+.sleeve{left:calc(-70.1875 * var(--zb-u));top:calc(-70.1875 * var(--zb-u));width:calc(331.5 * var(--zb-u));height:calc(331.5 * var(--zb-u))}
+.now-playing .zb-title{left:calc(290.525 * var(--zb-u));top:calc(20.5 * var(--zb-u));max-width:calc(471 * var(--zb-u))}
+.now-playing .zb-meta{left:calc(291 * var(--zb-u));top:calc(62 * var(--zb-u))}
+.tracks-well{left:calc(23.375 * var(--zb-u));top:calc(124.8125 * var(--zb-u));width:calc(793.6875 * var(--zb-u));height:calc(528.1875 * var(--zb-u))}
+.tracks{left:calc(2.125 * var(--zb-u));top:calc(2.1875 * var(--zb-u));width:calc(789.5 * var(--zb-u));height:calc(524.5 * var(--zb-u));padding-top:calc(140 * var(--zb-u));scroll-padding-top:calc(140 * var(--zb-u))}
+.now-playing .zb-time{top:calc(666 * var(--zb-u))}
+.elapsed{right:calc(742.8 * var(--zb-u))}
+.duration{left:calc(746.1 * var(--zb-u))}
+.seek{left:calc(124.825 * var(--zb-u));top:calc(670.15 * var(--zb-u));width:calc(590.825 * var(--zb-u))}
+.now-playing .zb-transport{left:calc(179.41 * var(--zb-u));top:calc(748.8 * var(--zb-u))}
+.now-playing .zb-icon-button--lens{left:calc(764.4 * var(--zb-u));top:calc(-19.5 * var(--zb-u))}
+
+/* Lyrics */
+.lyrics-pane{left:calc(1150 * var(--zb-u));top:calc(222.875 * var(--zb-u));width:calc(487.25 * var(--zb-u));height:calc(655.25 * var(--zb-u))}
+.lyrics-well{left:calc(62.125 * var(--zb-u));top:calc(15.625 * var(--zb-u));width:calc(409.5 * var(--zb-u));height:calc(625.9375 * var(--zb-u))}
+.lyrics{left:calc(1.875 * var(--zb-u));top:calc(2 * var(--zb-u));width:calc(405.5 * var(--zb-u));height:calc(624 * var(--zb-u));padding-block:calc(310 * var(--zb-u))}
+
+/* Half-px scroll positions (text.js) */
+.tracks>*,.lyrics>*{translate:0 calc(-1 * var(--rest,0px))}
+
+/* Background menu and notice */
+.bg-menu .swatch,.bg-menu svg{display:block;width:25px;height:25px;flex:none}
+.swatch{border-radius:7px;border:1px solid #fff6}
+.swatch.white{background:white}.swatch.black{background:black}
+.swatch.color{background:linear-gradient(125deg,#ff2b3b,#ffde23,#07feed,#4b01e4)}
+.swatch.original{background-size:cover}
+.notice{position:fixed;bottom:4%;left:50%;transform:translateX(-50%)}
