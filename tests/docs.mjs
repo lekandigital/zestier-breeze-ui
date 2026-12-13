@@ -77,6 +77,35 @@ async function run(width, height, dpr, colorScheme) {
     await page.keyboard.press('Escape')
     assert.equal(await loc('.expanded').count(),0)
   }
+  if (width===1280 || width===390) {
+    await loc('#background').selectOption('grid')
+    await loc('[data-code=JavaScript]').click()
+    for (const style of ['dusk','meadow','aqua']) {
+      await loc('[data-style='+style+']').click()
+      await loaded(style)
+      assert.equal(await loc('#background').inputValue(),'grid')
+      assert.match(await loc('#source code').textContent(),/grid\.svg/)
+      await loc('[name=engine]').uncheck()
+      await loaded(style,'css')
+      const image = await frame.locator('.zb-app').evaluate(root=>
+        root.querySelector('.zb-backdrop')?.src || root.style.backgroundImage)
+      assert.match(image,/grid\.svg/)
+      await loc('[name=engine]').check()
+      await loaded(style)
+    }
+    await loc('#background').selectOption('meadow')
+    await loc('[data-style=meadow]').click()
+    await loaded('meadow')
+    assert.equal(await loc('#background').inputValue(),'meadow')
+    assert.equal(await stage.evaluate(el=>el.firstChild.contentWindow.zb.scene),'on')
+    await loc('[type=reset]').click()
+    await loaded('meadow')
+    await loc('[data-style=aqua]').click()
+    await loaded('aqua')
+    assert.equal(await loc('#background').inputValue(),'default')
+    assert.doesNotMatch(await loc('#source code').textContent(),/background/)
+    console.log(width,'shared wallpaper and reset passed')
+  }
   await loc('#theme').click()
   await loc('#find').click()
   await loc('#search input').fill('transmission')

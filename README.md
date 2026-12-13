@@ -12,7 +12,7 @@ Run `npm start` from this directory with Python 3 available. Open [the playgroun
 
 [Compare each original inspiration with its live demo](http://localhost:8183/docs/compare/). Drag the divider or use the arrow keys. Select **Live demo** to interact with it. **Reset** reloads the initial state. The unchanged source images in `docs/compare/originals/` are excluded from the toolkit and its license.
 
-Switch to **Optical grid** to see the effects of blur and refraction. Turning off **Glass engine** shows the CSS fallback. Playback controls simulate time without streaming audio. Switching styles or toggling the engine reloads the example. Token values persist per style until reset or reload.
+The playground shares the **Background** selection across all three tabs. Choose **Original** to restore each style’s own artwork, or **Optical grid** to inspect blur and refraction. Reset clears the shared background and the current style’s controls. Turning off **Glass engine** shows the CSS fallback. Playback controls simulate time without streaming audio. Switching styles or toggling the engine reloads the example. Token values persist per style until reset or reload.
 
 ## Use the package
 
@@ -35,6 +35,8 @@ The default WebGL presets reproduce the best captures for all three inspirations
 | Dusk | [Music player](examples/music-player/) | 1920 × 1080 | 2 | 1.2507 | 0 |
 | Meadow | [Social feed](examples/twitter/) | 1535 × 1024 | 1 | 1.6482 | 0 |
 | Aqua | [Music library](examples/spotify/) | 1184 × 875 | 2 | 4.6762 | 0 |
+
+Aqua adapts the [GPT-6.3 Astra ultra prompt 1 page](https://github.com/lekandigital/zestier-breeze/tree/3b61c4a5d7f011eadcc5a8a3526eaf239d5ad342/experiments/spotify-style/results/codex-gpt-6.3-astra-prompt1-01a26d5b/page) to the shared toolkit. We compared that unchanged build and Aqua in Chrome at 1184 × 875 with DPR 2. Their default frames matched pixel for pixel on each machine. On the Mac, both scored 4.79 against the inspiration, matching the experiments repository. On the Linux GPU host, both scored 4.6762.
 
 On the reference GPU host, run `npm run test:reference` with the same `DOCS_URL` to verify the raw RGB hashes of both the standalone examples and the playground. The test needs no access to the experiments repository.
 

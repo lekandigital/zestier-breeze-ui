@@ -3,6 +3,7 @@ import {init, highlight, symbol} from './manual.js'
 const $ = s => document.querySelector(s)
 const form = $('#inspector'), fields = form.elements
 const preview = $('#preview')
+const background = $('#background')
 const backgrounds = {
   dusk:'../examples/music-player/assets/background.png',
   meadow:'../examples/twitter/scene/aero-bg.png',
@@ -18,17 +19,21 @@ $('#ranges').innerHTML = ranges.map(([name,label,min,max,step]) =>
 const paths = {dusk:'music-player',meadow:'twitter',aqua:'spotify'}
 let current, selected = 'HTML'
 const states = {}
+// One background picker spans all tabs. Use the preset's original image
+// object for its own wallpaper so its fitted WebGL program stays active.
+function wallpaper() {
+  return background.value===current.name ? undefined : backgrounds[background.value]
+}
 function options() {
   const {name} = current
   const state = states[name], initial = defaults(name)
   const changes = Object.fromEntries(Object.keys(initial).filter(k=>state[k]!==initial[k]).map(k=>[k,state[k]]))
-  if (state.background!=='default') changes.background = backgrounds[state.background]
+  if (wallpaper()) changes.background = wallpaper()
   return changes
 }
 function restore() {
   for (const [key,val] of Object.entries(states[current.name])) {
-    if (key === 'background') $('#background').value = val
-    else if (key === 'engine') fields.engine.checked = val
+    if (key === 'engine') fields.engine.checked = val
     else fields[key].value = val
   }
   apply()
@@ -46,12 +51,13 @@ function apply() {
   state.accent = fields.accent.value
   state.tint = fields.tint.value
   state.engine = fields.engine.checked
-  state.background = $('#background').value
+  const label = background.selectedOptions[0].text
+  $('#wall span').textContent = background.value==='default' ? 'Background' : label
+  $('#wall').title = label+' · Shared across styles'
   fields.accent.parentElement.style.setProperty('--swatch',state.accent)
   fields.accent.nextElementSibling.textContent = state.accent.toUpperCase()
   if (current.embed) {
-    const {background, ...tokens} = state
-    current.embed.update({...tokens, background:background==='default'?undefined:backgrounds[background]}).catch(report)
+    current.embed.update({...state, background:wallpaper()}).catch(report)
   }
   source()
 }
@@ -76,7 +82,8 @@ function show(name, reset=false) {
   current?.embed.destroy()
   const src = '../examples/'+paths[name]+'/'
   const demo = current = {name,src}
-  if (reset || !states[name]) states[name] = {...defaults(name),background:'default'}
+  if (reset) background.value = 'default'
+  if (reset || !states[name]) states[name] = defaults(name)
   document.querySelectorAll('[data-style]').forEach(el=>el.ariaPressed=String(el.dataset.style===name))
   $('#open').href=src
   $('#compare').href='compare/#'+name
@@ -115,7 +122,7 @@ form.oninput = e => {
   } else apply()
 }
 form.onreset = e => {e.preventDefault();show(current.name,true)}
-$('#background').onchange = apply
+background.onchange = apply
 function expand() {
   const active = $('.studio').classList.toggle('expanded')
   $('#expand').ariaLabel = $('#expand').title = active?'Exit expanded preview':'Expand preview'
