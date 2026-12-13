@@ -1,45 +1,106 @@
 # Zestier Breeze UI
 
-Dusk, Meadow and Aqua share a CSS core and six design tokens. Each style has its own components, typography, CSS fallback and optional WebGL 2 engine.
+A Frutiger Aero design system for the web. Build glass panels, buttons, lists, and media controls with HTML and CSS. Add a WebGL 2 engine to bend the background around glass edges and draw highlights that follow the controls.
 
-## Run the docs
+**[Open the playground](https://zestier-breeze-ui.vercel.app/docs/)** · [Compare with the original artwork](https://zestier-breeze-ui.vercel.app/docs/compare/) · [Browse components](https://zestier-breeze-ui.vercel.app/docs/#surfaces) · [Design tokens](https://zestier-breeze-ui.vercel.app/docs/#tokens)
 
-Run `npm start` from this directory with Python 3 available. Open [the playground](http://localhost:8183/docs/). The compiled engines are checked in. There is no install or build step for a preview.
+| Dusk · Music player | Meadow · Social feed | Aqua · Music library |
+| :---: | :---: | :---: |
+| [![Dark glass player and lyrics floating over mountain peaks](readme/dusk.jpg)](https://zestier-breeze-ui.vercel.app/examples/music-player/) | [![Translucent blue feed and navigation over a sunlit meadow](readme/meadow.jpg)](https://zestier-breeze-ui.vercel.app/examples/twitter/) | [![Blue glass album browser with a green play button and track list](readme/aqua.jpg)](https://zestier-breeze-ui.vercel.app/examples/spotify/) |
+| [Play with Dusk](https://zestier-breeze-ui.vercel.app/docs/#dusk) · [Compare](https://zestier-breeze-ui.vercel.app/docs/compare/#dusk) | [Play with Meadow](https://zestier-breeze-ui.vercel.app/docs/#meadow) · [Compare](https://zestier-breeze-ui.vercel.app/docs/compare/#meadow) | [Play with Aqua](https://zestier-breeze-ui.vercel.app/docs/#aqua) · [Compare](https://zestier-breeze-ui.vercel.app/docs/compare/#aqua) |
 
-- [Dusk](http://localhost:8183/docs/#dusk) shows the full music player with a seek rail and transport controls.
-- [Meadow](http://localhost:8183/docs/#meadow) shows the original feed with search and local posting. The reference intentionally leaves the post text blank.
-- [Aqua](http://localhost:8183/docs/#aqua) shows a library with artwork, track selection and a playback bar.
+Click a screenshot to open the full app. Try seeking through a song in Dusk, writing a post in Meadow, or selecting a track in Aqua. Playback is simulated. Meadow starts with blank posts to match the original artwork and keeps new posts in memory.
 
-[Compare each original inspiration with its live demo](http://localhost:8183/docs/compare/). Drag the divider or use the arrow keys. Select **Live demo** to interact with it. **Reset** reloads the initial state. The unchanged source images in `docs/compare/originals/` are excluded from the toolkit and its license.
+## See how the glass works
 
-The playground shares the **Background** selection across all three tabs. Choose **Original** to restore each style’s own artwork, or **Optical grid** to inspect blur and refraction. Reset clears the shared background and the current style’s controls. Turning off **Glass engine** shows the CSS fallback. Playback controls simulate time without streaming audio. Switching styles or toggling the engine reloads the example. Token values persist per style until reset or reload.
+In the playground, choose **Background → Optical grid** and increase **Refraction**. Watch the grid lines bend at the edges of a panel. Switch between styles to see how each handles the same background. Turn off **Glass engine** to see the CSS fallback.
 
-## Use the package
+The comparison slider puts the original artwork on the left and the running example on the right. Drag the divider or use the arrow keys. Choose **Live demo** to interact with the page, then **Reset** to return to the starting frame.
 
-Copy [package](package/) into a static site, preserving the subdirectories. See the [quick start](http://localhost:8183/docs/#quickstart). The HTML, CSS and JavaScript tabs use relative paths from `docs/`. For the full interactive presets, serve [examples](examples/) and [package](package/) on the same origin. Use the three playground tabs together and put the JavaScript in a module script.
+## Run locally
 
-- [Presets](package/presets/) include layout CSS, optical adjustments and the original WebGL programs. The playground calls `mountPreset(host, {src})` with the same example URL you can open directly. Set `data-zb-preset` on the host to `dusk`, `meadow` or `aqua`. Use `await demo.ready`, `demo.update({blur: 12})` and `demo.destroy()` on the returned instance.
-- [Core CSS](package/zestier-breeze.css) defines shared tokens, layout and controls.
-- [Styles](package/styles/) define the component classes. The optional workbench sheet styles the documentation navigation, tabs, sliders and switches. The Aqua desktop sheet supplies the expanded window variant.
-- [Engines](package/engines/) expose a common ES module entry at `engines/<style>/index.js`. Mount one engine per application root. Dusk renders one front panel, an optional rear panel, one cover and one transport per root. Aqua also has limits on the number of surfaces. See each engine’s source for details.
-- [Token references](docs/tokens/) record how the values were derived. Paths into the frozen reference builds refer to the source experiments, which are separate from this repository.
+With Git and Python 3 installed, run the following commands. The compiled engines are included.
 
-## Verification
+```sh
+git clone https://github.com/lekandigital/zestier-breeze-ui.git
+cd zestier-breeze-ui
+python3 -m http.server 8183 --bind 127.0.0.1
+```
 
-For local checks, install Chrome, run `npm ci`, start the preview and run `npm test`. Override the preview with `DOCS_URL=http://127.0.0.1:PORT/docs/ npm test`. Use `npm run build` after editing Dusk or Meadow engine sources. The tests exercise light and dark modes, phone and desktop sizes, token changes, fallback switching and the standalone snippets.
+Open [localhost:8183/docs/](http://localhost:8183/docs/). Use an HTTP server so the browser can load modules, shaders, and fonts.
 
-The default WebGL presets reproduce the best captures for all three inspirations. Each score is the mean absolute RGB difference from the inspiration artwork. The final column compares the default docs embed with the previous winning render at native size. All measurements use the original Linux Chrome 149 and NVIDIA Vulkan setup. Other devices, resizing, edits and CSS fallback can produce different pixels.
+## Use the components
 
-| Style | Example | CSS viewport | DPR | Artwork score | Changed pixels vs winner |
-| --- | --- | --- | ---: | ---: | ---: |
-| Dusk | [Music player](examples/music-player/) | 1920 × 1080 | 2 | 1.2507 | 0 |
-| Meadow | [Social feed](examples/twitter/) | 1535 × 1024 | 1 | 1.6482 | 0 |
-| Aqua | [Music library](examples/spotify/) | 1184 × 875 | 2 | 4.6762 | 0 |
+Copy the [package directory](package/) to your site's root, keeping its subdirectories intact. Load the core stylesheet first, then the style you want. This example uses Meadow's CSS fallback.
 
-Aqua adapts the [GPT-6.3 Astra ultra prompt 1 page](https://github.com/lekandigital/zestier-breeze/tree/3b61c4a5d7f011eadcc5a8a3526eaf239d5ad342/experiments/spotify-style/results/codex-gpt-6.3-astra-prompt1-01a26d5b/page) to the shared toolkit. We compared that unchanged build and Aqua in Chrome at 1184 × 875 with DPR 2. Their default frames matched pixel for pixel on each machine. On the Mac, both scored 4.79 against the inspiration, matching the experiments repository. On the Linux GPU host, both scored 4.6762.
+```html
+<link rel="stylesheet" href="/package/zestier-breeze.css">
+<link rel="stylesheet" href="/package/styles/meadow.css">
 
-On the reference GPU host, run `npm run test:reference` with the same `DOCS_URL` to verify the raw RGB hashes of both the standalone examples and the playground. The test needs no access to the experiments repository.
+<main class="zb-app zb-stage" data-zb-style="meadow"
+      style="min-height: 24rem; background: linear-gradient(140deg, #269deb, #c7f197)">
+  <section class="zb-panel zb-stack" style="padding: 2rem">
+    <h2 class="zb-heading">Field notes</h2>
+    <button class="zb-button zb-button--primary" style="padding: .6em 1.5em">
+      New post
+    </button>
+  </section>
+</main>
+```
 
-## Distribution
+Set custom properties on the style root to adjust a component family. The six shared tokens are `--zb-scale`, `--zb-radius`, `--zb-blur`, `--zb-refraction`, `--zb-accent`, and `--zb-tint`.
 
-Run `npm pack ./package` to create a toolkit archive without the examples or docs. The toolkit code is MIT licensed. Bundled fonts retain their own licenses. Example artwork, marks, lyrics and other third-party content remain separate and are excluded from the toolkit license.
+```css
+[data-zb-style="meadow"] {
+  --zb-radius: 18px;
+  --zb-blur: 12px;
+  --zb-accent: #0876de;
+}
+```
+
+See the [glass engine guide](https://zestier-breeze-ui.vercel.app/docs/#engine) to add WebGL to your own layout. The [token references](docs/tokens/) explain where the defaults came from.
+
+## Embed a full example
+
+Serve [examples/](examples/) and [package/](package/) together on the same origin as your page. The playground uses this same API. The preset keeps the original layout dimensions and scales the entire page to fit its container.
+
+```html
+<div id="demo" data-zb-preset="aqua"></div>
+<script type="module">
+  import { mountPreset } from '/package/presets/index.js'
+
+  const demo = mountPreset(document.querySelector('#demo'), {
+    src: '/examples/spotify/'
+  })
+  await demo.ready
+</script>
+```
+
+Pair `dusk` with [music-player](examples/music-player/), `meadow` with [twitter](examples/twitter/), or `aqua` with [spotify](examples/spotify/). Call `await demo.update({ blur: 12 })` to change a setting and `demo.destroy()` when removing the example.
+
+## Visual verification
+
+These presets adapt the highest-scoring GPT-6.3 Astra prompt 1 builds from the [original experiments](https://github.com/lekandigital/zestier-breeze). The tests compare the default standalone pages and playground embeds against those winning renders. The artwork score measures a different comparison, the mean absolute RGB difference from the inspiration on a 0–255 scale. Lower is closer.
+
+| Preset | CSS viewport | Pixel ratio | Artwork score | Changed pixels vs. winning render |
+| --- | --- | ---: | ---: | ---: |
+| Dusk | 1920 × 1080 | 2 | 1.2507 | 0 |
+| Meadow | 1535 × 1024 | 1 | 1.6482 | 0 |
+| Aqua | 1184 × 875 | 2 | 4.6762 | 0 |
+
+These measurements use Chrome 149 on Linux with NVIDIA Vulkan. Rendering can vary with the device, viewport, browser, and settings. On the Mac, Aqua and the [unchanged winning page](https://github.com/lekandigital/zestier-breeze/tree/3b61c4a5d7f011eadcc5a8a3526eaf239d5ad342/experiments/spotify-style/results/codex-gpt-6.3-astra-prompt1-01a26d5b/page) also matched pixel for pixel. Both scored 4.79 against the artwork there.
+
+## Development
+
+Keep the local server running. Install Node.js, npm, and Chrome, then run `npm ci` and `npm test` in a second terminal. Override the server with `DOCS_URL` if needed.
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Check copied snippets, controls, shared backgrounds, fallback rendering, and the comparison slider at phone and desktop sizes. |
+| `npm run build` | Rebuild the checked-in Dusk and Meadow engines after editing their sources. |
+| `npm run test:reference` | Verify exact RGB hashes on the reference GPU setup. |
+| `npm pack ./package` | Create a toolkit archive without the docs, reference artwork, or examples. |
+
+## License
+
+The toolkit code uses the [MIT license](LICENSE). Bundled fonts have [individual licenses](package/fonts/). The original artwork, lyrics, brand marks, and other third-party media shown in the examples and screenshots belong to their respective owners and are excluded from the toolkit license.
